@@ -77,22 +77,25 @@ const t =
 
 <style>
   .book-card {
-    border-top: 2px solid var(--accent);
-    border-bottom: 1px solid var(--line);
-    padding: 22px 0 26px;
-    margin: 34px 0 44px;
+    border: 0;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+    padding: 28px 32px;
+    margin: 36px 0 48px;
   }
   .book-card .kicker {
-    font-size: 0.82rem;
-    letter-spacing: 0.16em;
-    color: var(--accent-warm);
-    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin: 0 0 8px;
   }
   .book-card h2 {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
     padding: 0;
     border: 0;
-    font-size: 1.5rem;
+    font-size: 26px;
   }
   .book-card p {
     margin: 0.4em 0;
