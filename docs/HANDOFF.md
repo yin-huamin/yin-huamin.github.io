@@ -13,7 +13,7 @@
 
 - 两个仓库都用 **GitHub Actions** 部署（`actions/configure-pages` → `withastro/action@v6` → `actions/deploy-pages@v5`）。Pages 的 Source 必须在仓库 Settings → Pages 里设为 **GitHub Actions**；`configure-pages` 的 `enablement` 需要 PAT，默认 token 不能自动启用。
 - 旧站快照：tag **`legacy-hexo-2023`** = `a6279df`（2023-10 的 Hexo 版本），推送新站时用 `--force-with-lease` 覆盖 `master`，历史靠这个 tag 保留。
-- 本地目录：主站 `D:\project\project-01-website`，手册 `D:\project\pacbio-book`。
+- 本地目录：主站 `D:\project\project-01-website`，手册 `D:\project\project-02-PacBioStudyBook`（仓库名仍是 `pacbio-book`，两者不必同名）。
 
 ## 2. 技术栈
 

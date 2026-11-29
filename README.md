@@ -11,7 +11,7 @@
 | 站点 | 仓库 | 分支 | 本地目录 |
 | --- | --- | --- | --- |
 | 主页 | `yin-huamin/yin-huamin.github.io` | `master` | `D:\project\project-01-website` |
-| 手册 | `yin-huamin/pacbio-book` | `main` | `D:\project\pacbio-book` |
+| 手册 | `yin-huamin/pacbio-book` | `main` | `D:\project\project-02-PacBioStudyBook` |
 
 旧站（Hexo，2023-10）以 tag **`legacy-hexo-2023`** 保留在主页仓库。
 
