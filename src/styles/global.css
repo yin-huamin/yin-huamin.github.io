@@ -45,7 +45,7 @@
   --text-sub: 24px;
   --text-h2: 30px;
   --text-h1: 44px;
-  --text-display: clamp(56px, 8.4vw, 116px);
+  --text-display: clamp(48px, 7vw, 88px);
 
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
@@ -113,6 +113,8 @@ strong { font-weight: 600; }
   color: var(--ink);
   white-space: nowrap;
 }
+.brand-name { font-weight: 700; }
+.brand-suffix { font-weight: 500; }
 .brand:hover { text-decoration: none; color: var(--coral); }
 
 nav.main {
@@ -187,7 +189,28 @@ li { margin: 0.4em 0; }
 
 /* ---------- hero ---------- */
 
-.hero { padding-top: 24px; }
+.hero {
+  position: relative;
+  padding-top: 24px;
+  overflow: hidden;
+}
+.hero-body {
+  position: relative;
+  z-index: 1;
+  max-width: 60ch;
+}
+.hero-art {
+  position: absolute;
+  top: -36px;
+  right: -32px;
+  width: 42%;
+  height: calc(100% + 72px);
+  background: url("/images/metagenome-bioin.jpg") right center / contain no-repeat;
+  filter: grayscale(1);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
 .affiliation-top {
   font-size: var(--text-small);
   font-weight: 500;
@@ -250,8 +273,8 @@ hr { border: 0; border-top: 1px solid var(--fog); margin: 48px 0; }
 
 .post-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
   margin: 24px 0 28px;
 }
 .post-card {
@@ -290,9 +313,63 @@ hr { border: 0; border-top: 1px solid var(--fog); margin: 48px 0; }
   color: var(--slate);
 }
 
+/* section rule + one-per-row blog list */
+.blog-section {
+  border-top: 1px solid var(--fog);
+  margin-top: 56px;
+  padding-top: 44px;
+}
+.blog-section h2 { margin-top: 0; }
+
+.post-list { display: flex; flex-direction: column; gap: 16px; margin: 24px 0 0; }
+.post-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.post-row:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: rgba(72, 72, 74, 0.22) 0 8px 40px 0;
+}
+.post-row-main { max-width: 74ch; }
+.post-row-kicker { font-size: var(--text-caption); color: var(--slate); margin-bottom: 6px; }
+.post-row-title {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.post-row-summary { color: var(--slate); font-size: var(--text-small); margin-top: 6px; }
+.post-row-date { color: var(--slate); font-size: var(--text-caption); white-space: nowrap; padding-top: 2px; }
+
 /* ---------- publications ---------- */
 
-.pub { margin: 0 0 28px; }
+.pub {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 20px;
+  margin: 0 0 28px;
+}
+.pub + .pub {
+  border-top: 1px solid var(--fog);
+  padding-top: 28px;
+}
+.pub-thumb {
+  width: 96px;
+  height: auto;
+  display: block;
+  border: 1px solid var(--fog);
+  border-radius: 8px;
+  background: var(--canvas);
+}
+.pub-body { min-width: 0; }
 .pub .ptitle {
   font-size: 19px;
   font-weight: 500;
@@ -434,9 +511,13 @@ footer.site-footer a:first-of-type { margin-left: auto; }
   nav.main a { font-size: 15px; }
   main, main.wide { padding: 40px 20px 64px; }
   .hero h1 { font-size: clamp(48px, 13vw, 72px); }
+  .hero-art { width: 58%; right: -24px; opacity: 0.12; }
   .hero-intro { font-size: 18px; }
   h2 { margin-top: 48px; font-size: 26px; }
   .post-grid { grid-template-columns: 1fr; }
+  .post-row { flex-direction: column; gap: 8px; }
+  .pub { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; }
+  .pub-thumb { width: 72px; }
   .pub-year { grid-template-columns: 1fr; gap: 12px; }
   .pub-year h2 { position: static; }
   footer.site-footer { padding: 24px 20px 48px; }

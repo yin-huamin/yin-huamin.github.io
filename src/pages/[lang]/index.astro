@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import { SITE, UI } from '../../data/site';
+import { SITE } from '../../data/site';
 import type { Lang } from '../../data/site';
 import { publications, formatRest } from '../../data/publications';
 
@@ -10,14 +10,13 @@ export function getStaticPaths() {
 }
 
 const { lang } = Astro.params as { lang: Lang };
-const t = UI[lang];
 
 const featuredIds = ['covid-ndd', 'ndd-drug-prediction', 'mia-immune-metabolism'];
 const featured = featuredIds
   .map((id) => publications.find((pub) => pub.id === id))
   .filter((pub) => pub !== undefined);
 
-const posts = (await getCollection('blog', ({ data }) => data.lang === lang && !data.draft))
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 
@@ -33,71 +32,98 @@ const affiliationTop: Record<Lang, string> = {
   en: 'Ph.D. student (Year 2), School of Medicine, Southeast University',
 };
 
-const labels = {
-  zh: { latest: '最新博客', more: '阅读更多', papers: '论文', note: '笔记' },
-  en: { latest: 'Latest blog', more: 'Read more', papers: 'Publications', note: 'Notes' },
-};
-
 const intro: Record<Lang, string> = {
   zh: '我的工作是在复杂疾病中开发生物统计与生物信息学方法。目前的研究方向为长读长测序与宏多组学，包括宏基因组、宏表观组与基因组拼装方法开发。',
   en: 'I develop biostatistical and bioinformatics methods for complex diseases. My current research focuses on long-read sequencing and meta-omics — metagenomics, metagenomic epigenomics, and methods for genome assembly.',
 };
+
+const labels = {
+  zh: { latest: '最新博客', handbook: '手册', blog: '博客', papers: '论文' },
+  en: { latest: 'Last Blogs', handbook: 'Handbook', blog: 'Blog', papers: 'Publications' },
+};
+
+const cards = [
+  {
+    title: SITE.book.title[lang],
+    kicker: labels[lang].handbook,
+    date: dateFmt(new Date(SITE.book.date)),
+    href: SITE.book.url,
+  },
+  ...posts.map((post) => ({
+    title: post.data.title,
+    kicker: labels[lang].blog,
+    date: dateFmt(post.data.date),
+    href: `/zh/blog/${post.id.split('/').pop()}/`,
+  })),
+];
 ---
 
 <BaseLayout lang={lang}>
   <section class="hero">
-    <p class="affiliation-top">{affiliationTop[lang]}</p>
-    <div class="hero-rule"></div>
-    <h1>{SITE.name[lang]}</h1>
-    <p class="hero-intro">{intro[lang]}</p>
+    <div class="hero-art" aria-hidden="true"></div>
+    <div class="hero-body">
+      <p class="affiliation-top">{affiliationTop[lang]}</p>
+      <div class="hero-rule"></div>
+      <h1>{SITE.name[lang]}</h1>
+      <p class="hero-intro">{intro[lang]}</p>
+    </div>
   </section>
 
-  {
-    posts.length > 0 && (
-      <section>
-        <h2>{labels[lang].latest}</h2>
-        <div class="post-grid">
-          {posts.map((post) => (
-            <a class="post-card" href={`/${lang}/blog/${post.id.split('/').pop()}/`}>
-              <span class="post-card-kicker">{post.data.tags[0] ?? labels[lang].note}</span>
-              <span class="post-card-title">{post.data.title}</span>
-              <span class="post-card-date">{dateFmt(post.data.date)}</span>
-            </a>
-          ))}
-        </div>
-        <p>
-          <a href={`/${lang}/blog/`}>{labels[lang].more}</a>
-        </p>
-      </section>
-    )
-  }
+  <section class="blog-section">
+    <h2>{labels[lang].latest}</h2>
+    <div class="post-grid">
+      {
+        cards.map((card) => (
+          <a class="post-card" href={card.href}>
+            <span class="post-card-kicker">{card.kicker}</span>
+            <span class="post-card-title">{card.title}</span>
+            <span class="post-card-date">{card.date}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
 
   <h2>{labels[lang].papers}</h2>
 
   {
     featured.map((pub) => (
       <div class="pub">
-        <div class="ptitle">{pub.title}</div>
-        <div class="venue">
-          {pub.authors.map((author, index) => (
-            <>
-              {index > 0 && ', '}
-              {/yin/i.test(author) ? <strong>{author}</strong> : author}
-            </>
-          ))}
-          {pub.etal ? ', et al.' : ''}
-        </div>
-        <div class="venue">
-          <em>{pub.journal}</em> ({pub.year}){formatRest(pub)}
-        </div>
-        <div class="links">
-          {pub.doi && <a href={`https://doi.org/${pub.doi}`}>DOI</a>}
-          {pub.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}>PubMed</a>}
-          {pub.note && <span class="note">{pub.note}</span>}
+        <img
+          class="pub-thumb"
+          src={`/images/papers/${pub.id}.webp`}
+          alt=""
+          loading="lazy"
+          width="96"
+          height="128"
+        />
+        <div class="pub-body">
+          <div class="ptitle">{pub.title}</div>
+          <div class="venue">
+            {pub.authors.map((author, index) => (
+              <>
+                {index > 0 && ', '}
+                {/yin/i.test(author) ? <strong>{author}</strong> : author}
+              </>
+            ))}
+            {pub.etal ? ', et al.' : ''}
+          </div>
+          <div class="venue">
+            <em>{pub.journal}</em> ({pub.year}){formatRest(pub)}
+          </div>
+          <div class="links">
+            {pub.doi && <a href={`https://doi.org/${pub.doi}`}>DOI</a>}
+            {pub.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}>PubMed</a>}
+            {pub.note && <span class="note">{pub.note}</span>}
+          </div>
         </div>
       </div>
     ))
   }
 
-  <p><a href={`/${lang}/publications/`}>{t.allCount(publications.length)}</a></p>
+  <p>
+    <a href={`/${lang}/publications/`}>
+      {lang === 'zh' ? `全部 ${publications.length} 篇 →` : `All ${publications.length} publications →`}
+    </a>
+  </p>
 </BaseLayout>

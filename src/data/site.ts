@@ -20,14 +20,15 @@ export const SITE = {
   book: {
     url: 'https://yin-huamin.github.io/pacbio-book/',
     title: { zh: 'PacBio 学习手册', en: 'PacBio Handbook' },
+    date: '2026-11-29',
     desc: {
       zh: '从测序原理写到甲基化分析的中文长手册，共 12 章。',
       en: 'A long-form Chinese handbook on PacBio sequencing, from the physics to methylation calling, in 12 chapters.',
     },
   },
   affiliation: {
-    en: 'Ph.D. Student (Grade 2) in Basic Medicine, Advanced Institute for Life and Health, School of Medicine, Southeast University; Center of Clinical Laboratory Medicine, Zhongda Hospital, Southeast University',
-    zh: '基础医学在读博士研究生（博士二年级）· 东南大学医学院生命健康高等研究院 · 东南大学附属中大医院临床检验医学中心',
+    en: 'Ph.D. student (Year 2) in Basic Medicine · Advanced Institute for Life and Health, School of Medicine, Southeast University',
+    zh: '基础医学 在读博士研究生（博士二年级）· 东南大学医学院生命健康高等研究院',
   },
   shortAffiliation: {
     en: 'Ph.D. student, Southeast University',

@@ -69,7 +69,7 @@ const labels =
   </head>
   <body id="top">
     <header class="site-header">
-      <a class="brand" href={`/${lang}/`}>{SITE.brand[lang]}</a>
+      <a class="brand" href={`/${lang}/`}><span class="brand-name">{SITE.name[lang]}</span><span class="brand-suffix">{lang === 'zh' ? '·个人主页' : ' · Personal site'}</span></a>
       <nav class="main" aria-label={labels.nav}>
         {
           nav.map((item) => (

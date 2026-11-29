@@ -58,8 +58,8 @@ export const skills: L[] = [
     en: 'Bioinformatics: single-cell and bulk transcriptomics, metagenomics, epigenomics (ATAC-seq, ChIP-seq, CUT&Tag)',
   },
   {
-    zh: '编程与工具：R（擅长）、Python（熟悉）、Shell/Bash、Git、AI Agent',
-    en: 'Programming and tools: R (advanced), Python (working knowledge), Shell/Bash, Git, AI agents',
+    zh: '编程与工具：R（擅长）、Python（熟悉）、Perl、Shell/Bash、Git、AI Agent',
+    en: 'Programming and tools: R (advanced), Python (working knowledge), Perl, Shell/Bash, Git, AI agents',
   },
   {
     zh: '语言：汉语（native），朝鲜语/韩语（native），英语（CET-6）',

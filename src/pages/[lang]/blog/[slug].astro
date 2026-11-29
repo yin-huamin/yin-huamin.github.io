@@ -33,13 +33,6 @@ const otherLang = lang === 'zh' ? 'en' : 'zh';
     <h1>{post.data.title}</h1>
     <div class="meta-line">
       <span>{dateFmt}</span>
-      {post.data.tags.length > 0 && (
-        <span class="tag-list">
-          {post.data.tags.map((tag) => (
-            <span>{tag}</span>
-          ))}
-        </span>
-      )}
       {post.data.legacyUrl && <a href={post.data.legacyUrl}>{lang === 'zh' ? '原文' : 'original'}</a>}
     </div>
 

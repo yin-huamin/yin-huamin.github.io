@@ -34,23 +34,33 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
         <div class="pub-list">
           {byYear.get(year)!.map((pub) => (
             <div class="pub">
-              <div class="ptitle">{pub.title}</div>
-              <div class="venue">
-                {pub.authors.map((author, index) => (
-                  <>
-                    {index > 0 && ', '}
-                    {/yin/i.test(author) ? <strong>{author}</strong> : author}
-                  </>
-                ))}
-                {pub.etal ? ', et al.' : ''}
-              </div>
-              <div class="venue">
-                <em>{pub.journal}</em> ({pub.year}){formatRest(pub)}
-              </div>
-              <div class="links">
-                {pub.doi && <a href={`https://doi.org/${pub.doi}`}>{t.doi}</a>}
-                {pub.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}>{t.pubmed}</a>}
-                {pub.note && <span class="note">{pub.note}</span>}
+              <img
+                class="pub-thumb"
+                src={`/images/papers/${pub.id}.webp`}
+                alt=""
+                loading="lazy"
+                width="96"
+                height="128"
+              />
+              <div class="pub-body">
+                <div class="ptitle">{pub.title}</div>
+                <div class="venue">
+                  {pub.authors.map((author, index) => (
+                    <>
+                      {index > 0 && ', '}
+                      {/yin/i.test(author) ? <strong>{author}</strong> : author}
+                    </>
+                  ))}
+                  {pub.etal ? ', et al.' : ''}
+                </div>
+                <div class="venue">
+                  <em>{pub.journal}</em> ({pub.year}){formatRest(pub)}
+                </div>
+                <div class="links">
+                  {pub.doi && <a href={`https://doi.org/${pub.doi}`}>{t.doi}</a>}
+                  {pub.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}>{t.pubmed}</a>}
+                  {pub.note && <span class="note">{pub.note}</span>}
+                </div>
               </div>
             </div>
           ))}
