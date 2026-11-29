@@ -41,7 +41,7 @@ const t =
   {
     education.map((item) => (
       <div class="entry">
-        <div class="when">{item.period}</div>
+        <div class="when">{item.period[lang]}</div>
         <div class="what">{item.degree[lang]}</div>
         <div class="where">{item.org[lang]}</div>
         {item.advisors && <div class="where small">{item.advisors[lang]}</div>}

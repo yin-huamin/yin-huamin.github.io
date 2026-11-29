@@ -1,7 +1,7 @@
 export type L = { zh: string; en: string };
 
 export type EducationEntry = {
-  period: string;
+  period: L;
   degree: L;
   org: L;
   advisors?: L;
@@ -9,7 +9,7 @@ export type EducationEntry = {
 
 export const education: EducationEntry[] = [
   {
-    period: '2025.09 – ',
+    period: { zh: '2025.09 – 至今', en: '2025.09 – present' },
     degree: { zh: '基础医学 · 博士研究生', en: 'Ph.D. in Basic Medicine' },
     org: {
       zh: '东南大学医学院 生命健康高等研究院',
@@ -18,7 +18,7 @@ export const education: EducationEntry[] = [
     advisors: { zh: '导师：孔艺萌 教授', en: 'Supervisor: Prof. Yimeng Kong' },
   },
   {
-    period: '2022.09 – 2025.06',
+    period: { zh: '2022.09 – 2025.06', en: '2022.09 – 2025.06' },
     degree: { zh: '生物学 · 硕士', en: 'M.Sc. in Biology' },
     org: { zh: '温州大学', en: 'Wenzhou University' },
     advisors: {
@@ -27,7 +27,7 @@ export const education: EducationEntry[] = [
     },
   },
   {
-    period: '2017.09 – 2022.06',
+    period: { zh: '2017.09 – 2022.06', en: '2017.09 – 2022.06' },
     degree: { zh: '生物技术 · 学士', en: 'B.Sc. in Biotechnology' },
     org: { zh: '哈尔滨医科大学', en: 'Harbin Medical University' },
   },
