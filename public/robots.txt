@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yin-huamin.github.io/sitemap-index.xml
