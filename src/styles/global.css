@@ -68,6 +68,7 @@ body {
   font-size: var(--text-body);
   line-height: 1.6;
   letter-spacing: -0.011em;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -191,25 +192,27 @@ li { margin: 0.4em 0; }
 
 .hero {
   position: relative;
-  padding-top: 24px;
-  overflow: hidden;
+}
+.hero-banner {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background: #fafafa;
+  display: grid;
+  place-items: center;
+  padding: 28px 0;
+}
+.hero-banner img {
+  display: block;
+  height: clamp(220px, 30vw, 380px);
+  width: auto;
+  max-width: 92vw;
+  object-fit: contain;
 }
 .hero-body {
   position: relative;
   z-index: 1;
   max-width: 60ch;
-}
-.hero-art {
-  position: absolute;
-  top: -36px;
-  right: -32px;
-  width: 42%;
-  height: calc(100% + 72px);
-  background: url("/images/metagenome-bioin.jpg") right center / contain no-repeat;
-  filter: grayscale(1);
-  opacity: 0.15;
-  pointer-events: none;
-  z-index: 0;
+  padding-top: 28px;
 }
 .affiliation-top {
   font-size: var(--text-small);
@@ -511,7 +514,8 @@ footer.site-footer a:first-of-type { margin-left: auto; }
   nav.main a { font-size: 15px; }
   main, main.wide { padding: 40px 20px 64px; }
   .hero h1 { font-size: clamp(48px, 13vw, 72px); }
-  .hero-art { width: 58%; right: -24px; opacity: 0.12; }
+  .hero-banner { padding: 4px 0 16px; }
+  .hero-banner img { height: 180px; }
   .hero-intro { font-size: 18px; }
   h2 { margin-top: 48px; font-size: 26px; }
   .post-grid { grid-template-columns: 1fr; }

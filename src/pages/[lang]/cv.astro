@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import type { Lang } from '../../data/site';
+import { SITE } from '../../data/site';
 import { education, skills, software } from '../../data/cv';
 import { publications } from '../../data/publications';
 
@@ -35,7 +36,20 @@ const t =
 
 <BaseLayout lang={lang} title={t.title}>
   <h1>{t.title}</h1>
-  <p class="meta">{lang === 'zh' ? '尹华敏，基础医学博士研究生' : 'Huamin Yin, Ph.D. student in Basic Medicine'}</p>
+  <p class="meta">
+    {
+      lang === 'zh' ? (
+        <>
+          简历 PDF 版本可通过<a href={`mailto:${SITE.email}`}>邮件</a>索要。
+        </>
+      ) : (
+        <>
+          A PDF version of this CV is available on request by{' '}
+          <a href={`mailto:${SITE.email}`}>email</a>.
+        </>
+      )
+    }
+  </p>
 
   <h2>{t.education}</h2>
   {
