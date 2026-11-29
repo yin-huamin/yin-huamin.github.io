@@ -35,24 +35,20 @@ export const education: EducationEntry[] = [
 
 export const interests: L[] = [
   {
-    zh: '母源免疫激活与子代神经发育障碍',
-    en: 'Maternal immune activation and offspring neurodevelopmental disorders',
+    zh: '长读长（三代）测序',
+    en: 'Long-read (third-generation) sequencing',
   },
   {
-    zh: '自闭症谱系障碍的发育编程与风险预测',
-    en: 'Developmental programming and risk prediction of autism spectrum disorder',
+    zh: '宏基因组',
+    en: 'Metagenomics',
   },
   {
-    zh: '时空转录组与多组学整合分析',
-    en: 'Spatiotemporal transcriptomics and multi-omics integration',
+    zh: '宏表观组',
+    en: 'Metagenomic epigenomics',
   },
   {
-    zh: '长读长测序与 DNA 甲基化',
-    en: 'Long-read sequencing and DNA methylation',
-  },
-  {
-    zh: '基于通路的候选药物预测',
-    en: 'Pathway-based candidate drug prediction',
+    zh: '多组学整合分析',
+    en: 'Multi-omics integration',
   },
 ];
 

@@ -55,7 +55,7 @@ function restOf(pub: Publication) {
             <div class="links">
               {pub.doi && <a href={`https://doi.org/${pub.doi}`}>DOI</a>}
               {pub.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}>PubMed</a>}
-              {pub.note && <span class="meta">{pub.note}</span>}
+              {pub.note && <span class="note">{pub.note}</span>}
             </div>
           </div>
         ))}

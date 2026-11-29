@@ -14,13 +14,4 @@ const blog = defineCollection({
   }),
 });
 
-const handbook = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/handbook' }),
-  schema: z.object({
-    order: z.number(),
-    title: z.string(),
-    summary: z.string().optional(),
-  }),
-});
-
-export const collections = { blog, handbook };
+export const collections = { blog };

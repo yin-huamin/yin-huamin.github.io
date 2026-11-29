@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { SITE } from '../../../data/site';
 import type { Lang } from '../../../data/site';
 
 export function getStaticPaths() {
@@ -21,28 +22,51 @@ const dateFmt = (d: Date) =>
 
 const t =
   lang === 'zh'
-    ? { title: '博客', intro: '技术笔记、手册与随笔。', empty: '还没有中文文章。' }
-    : { title: 'Blog', intro: 'Notes, handbooks and essays.', empty: 'No posts in English yet.' };
+    ? {
+        title: '博客',
+        intro: '技术笔记、手册与随笔。',
+        empty: '还没有中文文章。',
+        bookKicker: '手册',
+        bookLink: '打开手册',
+      }
+    : {
+        title: 'Blog',
+        intro: 'Notes, handbooks and essays.',
+        empty: 'No posts in English yet.',
+        bookKicker: 'Handbook',
+        bookLink: 'Open the handbook',
+      };
 ---
 
-<BaseLayout lang={lang} title={t.title}>
+<BaseLayout lang={lang} title={t.title} wide={true}>
   <h1>{t.title}</h1>
   <p class="lede">{t.intro}</p>
+
+  <section class="book-card">
+    <p class="kicker">{t.bookKicker}</p>
+    <h2>{SITE.book.title[lang]}</h2>
+    <p>{SITE.book.desc[lang]}</p>
+    <p><a href={SITE.book.url}>{t.bookLink}</a></p>
+  </section>
 
   {
     posts.length > 0 ? (
       posts.map((post) => (
         <div class="entry">
-          <div class="when">
-            {dateFmt(post.data.date)}
-            {post.data.tags.length > 0 && ` · ${post.data.tags.join(' / ')}`}
+          <div class="entry-title">
+            <a href={`/${lang}/blog/${post.id.split('/').pop()}/`}>{post.data.title}</a>
           </div>
-          <div>
-            <a href={`/${lang}/blog/${post.id.split('/').pop()}/`}>
-              <span class="what">{post.data.title}</span>
-            </a>
+          <div class="meta-line">
+            <span>{dateFmt(post.data.date)}</span>
+            {post.data.tags.length > 0 && (
+              <span class="tag-list">
+                {post.data.tags.map((tag) => (
+                  <span>{tag}</span>
+                ))}
+              </span>
+            )}
           </div>
-          {post.data.summary && <p class="muted small">{post.data.summary}</p>}
+          {post.data.summary && <div class="desc">{post.data.summary}</div>}
         </div>
       ))
     ) : (
@@ -50,3 +74,27 @@ const t =
     )
   }
 </BaseLayout>
+
+<style>
+  .book-card {
+    border-top: 2px solid var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding: 22px 0 26px;
+    margin: 34px 0 44px;
+  }
+  .book-card .kicker {
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    color: var(--accent-warm);
+    margin: 0 0 6px;
+  }
+  .book-card h2 {
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    font-size: 1.5rem;
+  }
+  .book-card p {
+    margin: 0.4em 0;
+  }
+</style>

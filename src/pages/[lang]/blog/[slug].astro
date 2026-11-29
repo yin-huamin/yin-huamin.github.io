@@ -31,16 +31,17 @@ const otherLang = lang === 'zh' ? 'en' : 'zh';
 >
   <article>
     <h1>{post.data.title}</h1>
-    <p class="meta">
-      {dateFmt}
-      {post.data.tags.length > 0 && ` · ${post.data.tags.join(' / ')}`}
-      {post.data.legacyUrl && (
-        <span>
-          {' · '}
-          <a href={post.data.legacyUrl}>{lang === 'zh' ? '原文' : 'original'}</a>
+    <div class="meta-line">
+      <span>{dateFmt}</span>
+      {post.data.tags.length > 0 && (
+        <span class="tag-list">
+          {post.data.tags.map((tag) => (
+            <span>{tag}</span>
+          ))}
         </span>
       )}
-    </p>
+      {post.data.legacyUrl && <a href={post.data.legacyUrl}>{lang === 'zh' ? '原文' : 'original'}</a>}
+    </div>
 
     {
       toc.length >= 6 && (

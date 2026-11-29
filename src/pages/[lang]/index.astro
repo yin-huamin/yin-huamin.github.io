@@ -14,8 +14,8 @@ const { lang } = Astro.params as { lang: Lang };
 const t = UI[lang];
 
 const bios: Record<Lang, string> = {
-  en: 'I work at the intersection of developmental neurobiology and computation: how maternal environmental exposures reprogram the developing brain, and what that implies for autism spectrum disorder risk, candidate drugs, and long-read sequencing data.',
-  zh: '我的工作处在发育神经生物学与计算的交叉处：母源环境暴露如何重塑发育中的大脑，以及它对自闭症谱系障碍风险、候选药物和长读长测序数据意味着什么。',
+  en: 'I develop biostatistical and bioinformatics methods for complex diseases. My current research focuses on long-read sequencing and meta-omics — metagenomics, metagenomic epigenomics, and multi-omics integration.',
+  zh: '我的工作是在复杂疾病中开发生物统计与生物信息学方法。目前的研究方向为长读长测序与宏多组学，包括宏基因组、宏表观组与多组学整合分析。',
 };
 
 const posts = (await getCollection('blog', ({ data }) => data.lang === lang && !data.draft))
@@ -36,10 +36,10 @@ const dateFmt = (d: Date) =>
     <h1>{SITE.name[lang]}</h1>
     <p class="affiliation">{SITE.shortAffiliation[lang]}</p>
     <p class="lede">{bios[lang]}</p>
-    <p class="chips">
+    <p class="meta-line">
       <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
       <a href={SITE.github} rel="me">github.com/{SITE.githubHandle}</a>
-      <a href={`/${lang}/contact/`}>{lang === 'zh' ? '联系与公众号' : 'Contact'}</a>
+      <a href={`/${lang}/contact/`}>{lang === 'zh' ? '联系方式' : 'Contact'}</a>
     </p>
   </section>
 
@@ -54,8 +54,8 @@ const dateFmt = (d: Date) =>
       <ul class="plain">
         {posts.map((post) => (
           <li>
-            <span class="meta">{dateFmt(post.data.date)}</span>{' — '}
             <a href={`/${lang}/blog/${post.id.split('/').pop()}/`}>{post.data.title}</a>
+            <span class="meta-line">{dateFmt(post.data.date)}</span>
           </li>
         ))}
       </ul>
@@ -76,10 +76,11 @@ const dateFmt = (d: Date) =>
               {/yin/i.test(a) ? <strong>{a}</strong> : a}
             </>
           ))}
-          {pub.etal ? ', et al.' : ''} · {pub.journal} ({pub.year})
+          {pub.etal ? ', et al.' : ''}
         </div>
+        <div class="venue">{pub.journal} ({pub.year})</div>
       </div>
     ))
   }
-  <p><a href={`/${lang}/publications/`}>{t.allPublications} →</a></p>
+  <p><a href={`/${lang}/publications/`}>{t.allPublications}</a></p>
 </BaseLayout>

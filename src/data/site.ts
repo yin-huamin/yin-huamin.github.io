@@ -8,13 +8,22 @@ export const SITE = {
     zh: '尹华敏 · 生物信息学与神经发育',
   },
   description: {
-    en: 'Personal site of Huamin Yin — Ph.D. student at Southeast University. Maternal immune activation, autism spectrum disorder, spatiotemporal transcriptomics and long-read sequencing.',
-    zh: '尹华敏的个人网站。东南大学基础医学在读博士研究生，关注母源免疫激活、自闭症谱系障碍、时空转录组与长读长测序。',
+    en: 'Personal site of Huamin Yin — Ph.D. student at Southeast University. Statistical and computational methods for complex diseases; long-read sequencing and meta-omics.',
+    zh: '尹华敏的个人网站。东南大学基础医学在读博士研究生，研究方向为长读长测序与宏多组学。',
   },
   email: 'yinhm@seu.edu.cn',
   github: 'https://github.com/yin-huamin',
   githubHandle: 'yin-huamin',
   wechat: 'MetagenomeBioin',
+  // 手册独立站点；仓库建好后把这里换成最终地址。
+  book: {
+    url: 'https://yin-huamin.github.io/pacbio-book/',
+    title: { zh: 'PacBio 学习手册', en: 'PacBio Handbook' },
+    desc: {
+      zh: '从测序原理写到甲基化分析的中文长手册，共 12 章。',
+      en: 'A long-form Chinese handbook on PacBio sequencing, from the physics to methylation calling, in 12 chapters.',
+    },
+  },
   affiliation: {
     en: 'Ph.D. Student (Grade 2) in Basic Medicine, Advanced Institute for Life and Health, School of Medicine, Southeast University; Center of Clinical Laboratory Medicine, Zhongda Hospital, Southeast University',
     zh: '基础医学在读博士研究生（博士二年级）· 东南大学医学院生命健康高等研究院 · 东南大学附属中大医院临床检验医学中心',
@@ -38,7 +47,6 @@ export const NAV: Record<Lang, { label: Record<Lang, string>; href: string }[]> 
     { label: { en: 'CV', zh: '简历' }, href: '/zh/cv/' },
     { label: { en: 'Publications', zh: '论文' }, href: '/zh/publications/' },
     { label: { en: 'Blog', zh: '博客' }, href: '/zh/blog/' },
-    { label: { en: 'Handbook', zh: '手册' }, href: '/zh/handbook/' },
     { label: { en: 'Contact', zh: '联系' }, href: '/zh/contact/' },
   ],
 };
@@ -54,7 +62,6 @@ export const UI = {
     email: 'Email',
     github: 'GitHub',
     wechat: 'WeChat Official Account',
-    handbook: 'PacBio Handbook',
   },
   zh: {
     readMore: '阅读全文',
@@ -66,6 +73,5 @@ export const UI = {
     email: '邮箱',
     github: 'GitHub',
     wechat: '微信公众号',
-    handbook: 'PacBio 学习手册',
   },
 } as const;

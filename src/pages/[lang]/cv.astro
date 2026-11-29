@@ -35,7 +35,7 @@ const t =
 
 <BaseLayout lang={lang} title={t.title}>
   <h1>{t.title}</h1>
-  <p class="meta">{lang === 'zh' ? '尹华敏 · 基础医学博士研究生' : 'Huamin Yin · Ph.D. student in Basic Medicine'}</p>
+  <p class="meta">{lang === 'zh' ? '尹华敏，基础医学博士研究生' : 'Huamin Yin, Ph.D. student in Basic Medicine'}</p>
 
   <h2>{t.education}</h2>
   {
@@ -65,7 +65,7 @@ const t =
       software.map((item) => (
         <li>
           <a href={item.url}>{item.name}</a>
-          <span class="where"> — {item.desc[lang]}</span>
+          <div class="desc-line">{item.desc[lang]}</div>
         </li>
       ))
     }
@@ -76,9 +76,8 @@ const t =
     {
       publications.slice(0, 4).map((pub) => (
         <li>
-          <span class="small">
-            {pub.title} <span class="muted">· {pub.journal} ({pub.year})</span>
-          </span>
+          <span class="small">{pub.title}</span>
+          <div class="desc-line">{pub.journal} ({pub.year})</div>
         </li>
       ))
     }
