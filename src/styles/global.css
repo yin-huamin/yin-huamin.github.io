@@ -192,27 +192,26 @@ li { margin: 0.4em 0; }
 
 .hero {
   position: relative;
+  padding-top: 36px;
 }
-.hero-banner {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  background: #fafafa;
-  display: grid;
-  place-items: center;
-  padding: 28px 0;
+.hero-art {
+  position: absolute;
+  top: -150px;
+  right: -96px;
+  width: min(640px, 78%);
+  z-index: 0;
+  pointer-events: none;
 }
-.hero-banner img {
+.hero-art img {
   display: block;
-  height: clamp(220px, 30vw, 380px);
-  width: auto;
-  max-width: 92vw;
-  object-fit: contain;
+  width: 100%;
+  height: auto;
 }
 .hero-body {
   position: relative;
   z-index: 1;
-  max-width: 60ch;
-  padding-top: 28px;
+  max-width: 50ch;
+  padding-top: 8px;
 }
 .affiliation-top {
   font-size: var(--text-small);
@@ -514,8 +513,12 @@ footer.site-footer a:first-of-type { margin-left: auto; }
   nav.main a { font-size: 15px; }
   main, main.wide { padding: 40px 20px 64px; }
   .hero h1 { font-size: clamp(48px, 13vw, 72px); }
-  .hero-banner { padding: 4px 0 16px; }
-  .hero-banner img { height: 180px; }
+  .hero-art {
+    position: static;
+    width: 62%;
+    margin: 0 0 12px auto;
+  }
+  .hero-body { max-width: none; padding-top: 0; }
   .hero-intro { font-size: 18px; }
   h2 { margin-top: 48px; font-size: 26px; }
   .post-grid { grid-template-columns: 1fr; }
