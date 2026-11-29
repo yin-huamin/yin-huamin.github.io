@@ -197,7 +197,7 @@ li { margin: 0.4em 0; }
 .hero-art {
   position: absolute;
   top: 16px;
-  right: -180px;
+  right: calc(50% - 50vw + 32px);
   width: min(460px, 56%);
   opacity: 0.5;
   z-index: 0;
