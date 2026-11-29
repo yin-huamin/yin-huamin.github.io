@@ -27,7 +27,7 @@ export const SITE = {
     },
   },
   affiliation: {
-    en: 'Ph.D. student (Year 2) in Basic Medicine · Advanced Institute for Life and Health, School of Medicine, Southeast University',
+    en: 'Ph.D. student (Grade 2) in Basic medical science · Advanced Institute for Life and Health, School of Medicine, Southeast University',
     zh: '基础医学 在读博士研究生（博士二年级）· 东南大学医学院生命健康高等研究院',
   },
   shortAffiliation: {

@@ -10,7 +10,7 @@ export type EducationEntry = {
 export const education: EducationEntry[] = [
   {
     period: { zh: '2025.09 – 至今', en: '2025.09 – present' },
-    degree: { zh: '基础医学 · 博士研究生', en: 'Ph.D. in Basic Medicine' },
+    degree: { zh: '基础医学 · 博士研究生', en: 'Ph.D. in Basic medical science' },
     org: {
       zh: '东南大学医学院 生命健康高等研究院',
       en: 'Advanced Institute for Life and Health, School of Medicine, Southeast University',
@@ -59,7 +59,7 @@ export const skills: L[] = [
   },
   {
     zh: '编程与工具：R（擅长）、Python（熟悉）、Perl、Shell/Bash、Git、AI Agent',
-    en: 'Programming and tools: R (advanced), Python (working knowledge), Perl, Shell/Bash, Git, AI agents',
+    en: 'Programming and tools: R (advanced), Python (familiar), Perl, Shell/Bash, Git, AI agents',
   },
   {
     zh: '语言：汉语（native），朝鲜语/韩语（native），英语（CET-6）',
