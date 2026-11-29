@@ -58,7 +58,8 @@ npm run build    # 生成 dist/
 ## 部署
 
 推送到 `main` 即触发 `.github/workflows/deploy.yml`：Astro 构建 → 发布到 GitHub Pages。
-需要在仓库 Settings → Pages 中把 Source 设为 **GitHub Actions**。
+
+**一次性设置**：仓库 Settings → Pages → Source 必须选 **GitHub Actions**（旧的 Hexo 站是「Deploy from a branch」，不切换的话部署会失败；`configure-pages` 的自动启用需要 PAT，用默认 GITHUB_TOKEN 做不到）。
 
 ## 注意
 
