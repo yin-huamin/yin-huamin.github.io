@@ -247,8 +247,42 @@ footer.site-footer {
   flex-wrap: wrap;
   gap: 8px 24px;
 }
+footer.site-footer a:first-of-type { margin-left: auto; }
 footer.site-footer a { color: var(--muted); }
-footer.site-footer a:hover { color: var(--accent); }
+footer.site-footer a:hover { color: var(--ink); }
+
+/* latest blog cards */
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 1.2em 0 1.4em;
+}
+.post-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 158px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.post-card:hover { border-color: var(--ink); }
+.post-card-kicker {
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.post-card-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.post-card-date {
+  margin-top: auto;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
 
 /* ---------- responsive ---------- */
 

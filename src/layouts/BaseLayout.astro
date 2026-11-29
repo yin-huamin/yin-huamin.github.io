@@ -14,7 +14,8 @@ interface Props {
 const { lang, title, description, otherLangHref, wide = false } = Astro.props;
 const nav = NAV[lang];
 const path = Astro.url.pathname;
-const pageTitle = title ? `${title} · ${SITE.name[lang]}` : SITE.title[lang];
+const pageTitle =
+  title && title !== SITE.name[lang] ? `${title} · ${SITE.name[lang]}` : (title ?? SITE.title[lang]);
 const canonical = new URL(path, SITE.url).href;
 const altHref =
   otherLangHref ??

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
 import { SITE, UI } from '../../data/site';
 import type { Lang } from '../../data/site';
 import { publications, formatRest } from '../../data/publications';
@@ -16,12 +17,26 @@ const featured = featuredIds
   .map((id) => publications.find((pub) => pub.id === id))
   .filter((pub) => pub !== undefined);
 
+const posts = (await getCollection('blog', ({ data }) => data.lang === lang && !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const dateFmt = (d: Date) =>
+  d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-GB', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+
 const affiliationTop: Record<Lang, string> = {
   zh: '东南大学 医学院 在读博士（二年级）',
   en: 'Ph.D. student (Year 2), School of Medicine, Southeast University',
 };
 
-const heading: Record<Lang, string> = { zh: '论文', en: 'Publications' };
+const labels = {
+  zh: { latest: '最新博客', more: '阅读更多', papers: '论文', note: '笔记' },
+  en: { latest: 'Latest blog', more: 'Read more', papers: 'Publications', note: 'Notes' },
+};
 ---
 
 <BaseLayout lang={lang}>
@@ -31,7 +46,27 @@ const heading: Record<Lang, string> = { zh: '论文', en: 'Publications' };
     <h1>{SITE.name[lang]}</h1>
   </section>
 
-  <h2>{heading[lang]}</h2>
+  {
+    posts.length > 0 && (
+      <section>
+        <h2>{labels[lang].latest}</h2>
+        <div class="post-grid">
+          {posts.map((post) => (
+            <a class="post-card" href={`/${lang}/blog/${post.id.split('/').pop()}/`}>
+              <span class="post-card-kicker">{post.data.tags[0] ?? labels[lang].note}</span>
+              <span class="post-card-title">{post.data.title}</span>
+              <span class="post-card-date">{dateFmt(post.data.date)}</span>
+            </a>
+          ))}
+        </div>
+        <p>
+          <a href={`/${lang}/blog/`}>{labels[lang].more}</a>
+        </p>
+      </section>
+    )
+  }
+
+  <h2>{labels[lang].papers}</h2>
 
   {
     featured.map((pub) => (

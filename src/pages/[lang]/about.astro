@@ -12,7 +12,6 @@ const { lang } = Astro.params as { lang: Lang };
 const text = {
   zh: {
     title: '尹华敏',
-    p1: '现在在东南大学医学院生命健康高等研究院攻读基础医学博士学位（博士二年级），导师是孔艺萌教授。此前在温州大学获得生物学硕士学位，在哈尔滨医科大学获得生物技术学士学位。',
     p2: '我的工作是在复杂疾病中开发生物统计与生物信息学方法。目前的研究方向为长读长测序与宏多组学，包括宏基因组、宏表观组与多组学整合分析。',
     p3: '这个站点整理我的简历、论文和写作。除了学术内容，我偶尔写一些计算机与训练相关的笔记。',
     interests: '研究方向',
@@ -24,8 +23,7 @@ const text = {
     wechat: '微信公众号',
   },
   en: {
-    title: 'About',
-    p1: 'I am Huamin Yin, a second-year Ph.D. student in Basic Medicine at the Advanced Institute for Life and Health, School of Medicine, Southeast University, advised by Prof. Yimeng Kong. I received my M.Sc. in Biology from Wenzhou University and my B.Sc. in Biotechnology from Harbin Medical University.',
+    title: 'Huamin Yin',
     p2: 'My work develops biostatistical and bioinformatics methods for complex diseases. My current research focuses on long-read sequencing and meta-omics — metagenomics, metagenomic epigenomics, and multi-omics integration.',
     p3: 'This site collects my CV, publications and writing. Besides research notes, I occasionally write about computer systems and training.',
     interests: 'Research interests',
@@ -43,7 +41,6 @@ const t = text[lang];
 
 <BaseLayout lang={lang} title={t.title}>
   <h1>{t.title}</h1>
-  <p class="lede">{t.p1}</p>
   <p>{t.p2}</p>
   <p>{t.p3}</p>
 
@@ -55,12 +52,4 @@ const t = text[lang];
       <div class="desc-line">{SITE.book.desc[lang]}</div>
     </li>
   </ul>
-
-  <h2>{t.contact}</h2>
-  <ul class="plain">
-    <li>{t.email}: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-    <li>GitHub: <a href={SITE.github}>{SITE.githubHandle}</a></li>
-    <li>{t.wechat}: {SITE.wechat}</li>
-  </ul>
-  <p class="desc-line">{SITE.affiliation[lang]}</p>
 </BaseLayout>
