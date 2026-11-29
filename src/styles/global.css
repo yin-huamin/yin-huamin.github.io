@@ -199,7 +199,7 @@ li { margin: 0.4em 0; }
   top: 16px;
   right: -120px;
   width: min(460px, 56%);
-  opacity: 0.8;
+  opacity: 0.65;
   z-index: 0;
   pointer-events: none;
 }
