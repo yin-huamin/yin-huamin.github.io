@@ -1,10 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
 import { SITE, UI } from '../../data/site';
 import type { Lang } from '../../data/site';
-import { interests } from '../../data/cv';
-import { publications } from '../../data/publications';
+import { publications, formatRest } from '../../data/publications';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
@@ -13,74 +11,49 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: Lang };
 const t = UI[lang];
 
-const bios: Record<Lang, string> = {
-  en: 'I develop biostatistical and bioinformatics methods for complex diseases. My current research focuses on long-read sequencing and meta-omics — metagenomics, metagenomic epigenomics, and multi-omics integration.',
-  zh: '我的工作是在复杂疾病中开发生物统计与生物信息学方法。目前的研究方向为长读长测序与宏多组学，包括宏基因组、宏表观组与多组学整合分析。',
+const featuredIds = ['covid-ndd', 'ndd-drug-prediction', 'mia-immune-metabolism'];
+const featured = featuredIds
+  .map((id) => publications.find((pub) => pub.id === id))
+  .filter((pub) => pub !== undefined);
+
+const affiliationTop: Record<Lang, string> = {
+  zh: '东南大学 医学院 在读博士（二年级）',
+  en: 'Ph.D. student (Year 2), School of Medicine, Southeast University',
 };
 
-const posts = (await getCollection('blog', ({ data }) => data.lang === lang && !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 4);
-
-const pubs = publications.slice(0, 3);
-const dateFmt = (d: Date) =>
-  d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-GB', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
+const heading: Record<Lang, string> = { zh: '论文', en: 'Publications' };
 ---
 
 <BaseLayout lang={lang}>
   <section class="hero">
+    <p class="affiliation-top">{affiliationTop[lang]}</p>
+    <div class="hero-rule"></div>
     <h1>{SITE.name[lang]}</h1>
-    <p class="affiliation">{SITE.shortAffiliation[lang]}</p>
-    <p class="lede">{bios[lang]}</p>
-    <p class="meta-line">
-      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-      <a href={SITE.github} rel="me">github.com/{SITE.githubHandle}</a>
-      <a href={`/${lang}/contact/`}>{lang === 'zh' ? '联系方式' : 'Contact'}</a>
-    </p>
   </section>
 
-  <h2>{t.researchInterests}</h2>
-  <ul class="plain">
-    {interests.map((item) => <li>{item[lang]}</li>)}
-  </ul>
+  <h2>{heading[lang]}</h2>
 
-  <h2>{t.recentWriting}</h2>
   {
-    posts.length > 0 ? (
-      <ul class="plain">
-        {posts.map((post) => (
-          <li>
-            <a href={`/${lang}/blog/${post.id.split('/').pop()}/`}>{post.data.title}</a>
-            <span class="meta-line">{dateFmt(post.data.date)}</span>
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <p class="muted">{t.noPostsYet}</p>
-    )
-  }
-
-  <h2>{t.selectedPublications}</h2>
-  {
-    pubs.map((pub) => (
+    featured.map((pub) => (
       <div class="pub">
         <div class="ptitle">{pub.title}</div>
         <div class="venue">
-          {pub.authors.map((a, i) => (
+          {pub.authors.map((author, index) => (
             <>
-              {i > 0 && ', '}
-              {/yin/i.test(a) ? <strong>{a}</strong> : a}
+              {index > 0 && ', '}
+              {/yin/i.test(author) ? <strong>{author}</strong> : author}
             </>
           ))}
-          {pub.etal ? ', et al.' : ''}
+          {pub.etal ? ', et al.' : ''} · <em>{pub.journal}</em> ({pub.year}){formatRest(pub)}
         </div>
-        <div class="venue">{pub.journal} ({pub.year})</div>
+        <div class="links">
+          {pub.doi && <a href={`https://doi.org/${pub.doi}`}>DOI</a>}
+          {pub.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}>PubMed</a>}
+          {pub.note && <span class="note">{pub.note}</span>}
+        </div>
       </div>
     ))
   }
-  <p><a href={`/${lang}/publications/`}>{t.allPublications}</a></p>
+
+  <p><a href={`/${lang}/publications/`}>{t.allCount(publications.length)}</a></p>
 </BaseLayout>

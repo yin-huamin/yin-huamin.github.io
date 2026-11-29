@@ -54,20 +54,20 @@ export const interests: L[] = [
 
 export const skills: L[] = [
   {
-    zh: '生物信息学：转录组/空间转录组数据处理、差异分析与通路富集、网络分析',
-    en: 'Bioinformatics: bulk and spatial transcriptomics, differential analysis, pathway enrichment, network analysis',
+    zh: '生物信息学：单细胞/转录组、宏基因组、表观组（ATAC-Seq、ChIP-Seq、CUT&Tag）分析',
+    en: 'Bioinformatics: single-cell and bulk transcriptomics, metagenomics, epigenomics (ATAC-seq, ChIP-seq, CUT&Tag)',
   },
   {
-    zh: '编程与工具：R、Python、Linux/Shell、Git',
-    en: 'Programming: R, Python, Linux/Shell, Git',
+    zh: '编程与工具：R（擅长）、Python（熟悉）、Shell/Bash、Git、AI Agent',
+    en: 'Programming and tools: R (advanced), Python (working knowledge), Shell/Bash, Git, AI agents',
   },
   {
-    zh: '测序数据分析：PacBio HiFi/CLR、DNA 甲基化 calling',
-    en: 'Sequencing analysis: PacBio HiFi/CLR, DNA methylation calling',
+    zh: '语言：汉语（native），朝鲜语/韩语（native），英语（CET-6）',
+    en: 'Languages: Chinese (native), Korean (native), English (CET-6)',
   },
   {
-    zh: '可视化与平台：Shiny 交互式应用开发',
-    en: 'Visualization: interactive applications with Shiny',
+    zh: '其他：Shiny 交互式应用开发，Vibe Coding',
+    en: 'Other: interactive apps with Shiny, vibe coding',
   },
 ];
 

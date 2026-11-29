@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import type { Lang } from '../../data/site';
-import { publications } from '../../data/publications';
+import { publications, formatRest } from '../../data/publications';
 import type { Publication } from '../../data/publications';
 
 export function getStaticPaths() {
@@ -21,15 +21,6 @@ for (const pub of publications) {
   byYear.set(pub.year, list);
 }
 const years = [...byYear.keys()].sort((a, b) => b - a);
-
-// " , 17 (1) : 25" spacing has to be assembled as one string, not sibling expressions.
-function restOf(pub: Publication) {
-  let s = '';
-  if (pub.volume) s += `, ${pub.volume}`;
-  if (pub.issue) s += `(${pub.issue})`;
-  if (pub.pages) s += `: ${pub.pages}`;
-  return s;
-}
 ---
 
 <BaseLayout lang={lang} title={t.title}>
@@ -50,7 +41,7 @@ function restOf(pub: Publication) {
                   {/yin/i.test(a) ? <strong>{a}</strong> : a}
                 </>
               ))}
-              {pub.etal ? ', et al.' : ''} · <em>{pub.journal}</em> ({pub.year}){restOf(pub)}
+              {pub.etal ? ', et al.' : ''} · <em>{pub.journal}</em> ({pub.year}){formatRest(pub)}
             </div>
             <div class="links">
               {pub.doi && <a href={`https://doi.org/${pub.doi}`}>DOI</a>}

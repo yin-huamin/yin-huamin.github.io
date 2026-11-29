@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import type { Lang } from '../../data/site';
-import { education, interests, skills, software } from '../../data/cv';
+import { education, skills, software } from '../../data/cv';
 import { publications } from '../../data/publications';
 
 export function getStaticPaths() {
@@ -48,11 +48,6 @@ const t =
       </div>
     ))
   }
-
-  <h2>{t.interests}</h2>
-  <ul class="plain">
-    {interests.map((item) => <li>{item[lang]}</li>)}
-  </ul>
 
   <h2>{t.skills}</h2>
   <ul class="plain">

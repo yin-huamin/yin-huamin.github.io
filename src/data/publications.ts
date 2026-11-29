@@ -14,6 +14,14 @@ export type Publication = {
 };
 
 // DOI / PMID 与作者列表均经 Crossref + PubMed 核对（2026-11-29）。
+export function formatRest(pub: Publication) {
+  let rest = '';
+  if (pub.volume) rest += `, ${pub.volume}`;
+  if (pub.issue) rest += `(${pub.issue})`;
+  if (pub.pages) rest += `: ${pub.pages}`;
+  return rest;
+}
+
 export const publications: Publication[] = [
   {
     id: 'jund-astrocytes',

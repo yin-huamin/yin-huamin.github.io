@@ -3,6 +3,7 @@ export type Lang = 'en' | 'zh';
 export const SITE = {
   url: 'https://yin-huamin.github.io',
   name: { en: 'Huamin Yin', zh: '尹华敏' },
+  brand: { en: 'Huamin Yin · Personal site', zh: '尹华敏·个人主页' },
   title: {
     en: 'Huamin Yin · Bioinformatics & Neurodevelopment',
     zh: '尹华敏 · 生物信息学与神经发育',
@@ -62,6 +63,7 @@ export const UI = {
     email: 'Email',
     github: 'GitHub',
     wechat: 'WeChat Official Account',
+    allCount: (n: number) => `All ${n} publications →`,
   },
   zh: {
     readMore: '阅读全文',
@@ -73,5 +75,6 @@ export const UI = {
     email: '邮箱',
     github: 'GitHub',
     wechat: '微信公众号',
+    allCount: (n: number) => `全部 ${n} 篇 →`,
   },
 } as const;

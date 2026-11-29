@@ -37,8 +37,8 @@ const jsonLd = {
 };
 const labels =
   lang === 'zh'
-    ? { nav: '主导航', switchTo: 'Switch to English', wechat: '微信公众号', built: 'Astro · GitHub Pages' }
-    : { nav: 'Main navigation', switchTo: '切换到中文', wechat: 'WeChat', built: 'Built with Astro · GitHub Pages' };
+    ? { nav: '主导航', switchTo: 'Switch to English' }
+    : { nav: 'Main navigation', switchTo: '切换到中文' };
 ---
 
 <!doctype html>
@@ -66,7 +66,7 @@ const labels =
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href={`/${lang}/`}>{SITE.name[lang]}</a>
+      <a class="brand" href={`/${lang}/`}>{SITE.brand[lang]}</a>
       <nav class="main" aria-label={labels.nav}>
         {
           nav.map((item) => (
@@ -87,10 +87,8 @@ const labels =
 
     <footer class="site-footer">
       <span>© {year} {SITE.name[lang]}</span>
-      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-      <a href={SITE.github} rel="me">{SITE.githubHandle}</a>
-      <span>{labels.wechat}: {SITE.wechat}</span>
-      <span style="margin-left:auto">{labels.built}</span>
+      <a href={SITE.github} rel="me">GitHub</a>
+      <a href={`mailto:${SITE.email}`}>Email</a>
     </footer>
   </body>
 </html>

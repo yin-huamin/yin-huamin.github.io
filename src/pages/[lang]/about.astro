@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../data/site';
 import type { Lang } from '../../data/site';
-import { interests } from '../../data/cv';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
@@ -12,8 +11,8 @@ const { lang } = Astro.params as { lang: Lang };
 
 const text = {
   zh: {
-    title: '关于',
-    p1: '我是尹华敏，现在在东南大学医学院生命健康高等研究院攻读基础医学博士学位（博士二年级），导师是孔艺萌教授。此前我在温州大学获得生物学硕士学位，在哈尔滨医科大学获得生物技术学士学位。',
+    title: '尹华敏',
+    p1: '现在在东南大学医学院生命健康高等研究院攻读基础医学博士学位（博士二年级），导师是孔艺萌教授。此前在温州大学获得生物学硕士学位，在哈尔滨医科大学获得生物技术学士学位。',
     p2: '我的工作是在复杂疾病中开发生物统计与生物信息学方法。目前的研究方向为长读长测序与宏多组学，包括宏基因组、宏表观组与多组学整合分析。',
     p3: '这个站点整理我的简历、论文和写作。除了学术内容，我偶尔写一些计算机与训练相关的笔记。',
     interests: '研究方向',
@@ -47,11 +46,6 @@ const t = text[lang];
   <p class="lede">{t.p1}</p>
   <p>{t.p2}</p>
   <p>{t.p3}</p>
-
-  <h2>{t.interests}</h2>
-  <ul class="plain">
-    {interests.map((item) => <li>{item[lang]}</li>)}
-  </ul>
 
   <h2>{t.writing}</h2>
   <ul class="plain">
