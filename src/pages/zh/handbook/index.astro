@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const chapters = (await getCollection('handbook')).sort((a, b) => a.data.order - b.data.order);
+const body = chapters.filter((c) => c.id !== 'intro' && c.id !== 'appendix');
+---
+
+<BaseLayout lang="zh" title="PacBio 学习手册" otherLangHref="/en/">
+  <h1>PacBio 学习手册</h1>
+  <p class="lede">从测序原理写到甲基化分析，共 12 章；含附录与常见问题。</p>
+  <p class="chips">
+    <a href="/handbook/pacbio-handbook.pdf">下载 PDF（整书）</a>
+    <a href="/handbook/pacbio-handbook.html">单页打印版</a>
+  </p>
+
+  {
+    body.length > 0 ? (
+      <ol class="plain chapter-list">
+        {body.map((chapter) => (
+          <li>
+            <a href={`/zh/handbook/${chapter.id}/`}>{chapter.data.title}</a>
+          </li>
+        ))}
+        <li>
+          <a href="/zh/handbook/appendix/">附录：速查表、术语与常见问题</a>
+        </li>
+      </ol>
+    ) : (
+      <p class="muted">章节正在整理中。</p>
+    )
+  }
+</BaseLayout>

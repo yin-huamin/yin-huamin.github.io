@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE, UI } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { interests } from '../../data/cv';
+import { publications } from '../../data/publications';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = UI[lang];
+
+const bios: Record<Lang, string> = {
+  en: 'I work at the intersection of developmental neurobiology and computation: how maternal environmental exposures reprogram the developing brain, and what that implies for autism spectrum disorder risk, candidate drugs, and long-read sequencing data.',
+  zh: '我的工作处在发育神经生物学与计算的交叉处：母源环境暴露如何重塑发育中的大脑，以及它对自闭症谱系障碍风险、候选药物和长读长测序数据意味着什么。',
+};
+
+const posts = (await getCollection('blog', ({ data }) => data.lang === lang && !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 4);
+
+const pubs = publications.slice(0, 3);
+const dateFmt = (d: Date) =>
+  d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-GB', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+---
+
+<BaseLayout lang={lang}>
+  <section class="hero">
+    <h1>{SITE.name[lang]}</h1>
+    <p class="affiliation">{SITE.shortAffiliation[lang]}</p>
+    <p class="lede">{bios[lang]}</p>
+    <p class="chips">
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href={SITE.github} rel="me">github.com/{SITE.githubHandle}</a>
+      <a href={`/${lang}/contact/`}>{lang === 'zh' ? '联系与公众号' : 'Contact'}</a>
+    </p>
+  </section>
+
+  <h2>{t.researchInterests}</h2>
+  <ul class="plain">
+    {interests.map((item) => <li>{item[lang]}</li>)}
+  </ul>
+
+  <h2>{t.recentWriting}</h2>
+  {
+    posts.length > 0 ? (
+      <ul class="plain">
+        {posts.map((post) => (
+          <li>
+            <span class="meta">{dateFmt(post.data.date)}</span>{' — '}
+            <a href={`/${lang}/blog/${post.id.split('/').pop()}/`}>{post.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="muted">{t.noPostsYet}</p>
+    )
+  }
+
+  <h2>{t.selectedPublications}</h2>
+  {
+    pubs.map((pub) => (
+      <div class="pub">
+        <div class="ptitle">{pub.title}</div>
+        <div class="venue">
+          {pub.authors.map((a, i) => (
+            <>
+              {i > 0 && ', '}
+              {/yin/i.test(a) ? <strong>{a}</strong> : a}
+            </>
+          ))}
+          {pub.etal ? ', et al.' : ''} · {pub.journal} ({pub.year})
+        </div>
+      </div>
+    ))
+  }
+  <p><a href={`/${lang}/publications/`}>{t.allPublications} →</a></p>
+</BaseLayout>

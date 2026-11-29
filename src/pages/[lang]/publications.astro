@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Lang } from '../../data/site';
+import { publications } from '../../data/publications';
+import type { Publication } from '../../data/publications';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t =
+  lang === 'zh'
+    ? { title: '论文', intro: '按年份排列。* 表示共同第一作者。', doi: 'DOI', pubmed: 'PubMed' }
+    : { title: 'Publications', intro: 'Listed by year. * marks co-first authorship.', doi: 'DOI', pubmed: 'PubMed' };
+
+const byYear = new Map<number, Publication[]>();
+for (const pub of publications) {
+  const list = byYear.get(pub.year) ?? [];
+  list.push(pub);
+  byYear.set(pub.year, list);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+---
+
+<BaseLayout lang={lang} title={t.title}>
+  <h1>{t.title}</h1>
+  <p class="muted small">{t.intro}</p>
+
+  {
+    years.map((year) => (
+      <section>
+        <h2>{year}</h2>
+        {byYear.get(year)!.map((pub) => (
+          <div class="pub">
+            <div class="ptitle">{pub.title}</div>
+            <div class="venue">
+              {pub.authors.map((a, i) => (
+                <>
+                  {i > 0 && ', '}
+                  {/yin/i.test(a) ? <strong>{a}</strong> : a}
+                </>
+              ))}
+              {pub.etal ? ', et al.' : ''} · <em>{pub.journal}</em> ({pub.year})
+              {pub.volume ? `, ${pub.volume}` : ''}
+              {pub.issue ? `(${pub.issue})` : ''}
+              {pub.pages ? `: ${pub.pages}` : ''}
+            </div>
+            <div class="links">
+              {pub.doi && <a href={`https://doi.org/${pub.doi}`}>DOI</a>}
+              {pub.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}>PubMed</a>}
+              {pub.note && <span class="meta">{pub.note}</span>}
+            </div>
+          </div>
+        ))}
+      </section>
+    ))
+  }
+</BaseLayout>

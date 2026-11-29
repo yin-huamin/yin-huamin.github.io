@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { SITE, NAV } from '../data/site';
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  otherLangHref?: string;
+  wide?: boolean;
+}
+
+const { lang, title, description, otherLangHref, wide = false } = Astro.props;
+const nav = NAV[lang];
+const path = Astro.url.pathname;
+const pageTitle = title ? `${title} · ${SITE.name[lang]}` : SITE.title[lang];
+const canonical = new URL(path, SITE.url).href;
+const altHref =
+  otherLangHref ??
+  (lang === 'zh' ? path.replace(/^\/zh(\/|$)/, '/en$1') : path.replace(/^\/en(\/|$)/, '/zh$1'));
+const altLang = lang === 'zh' ? 'en' : 'zh-CN';
+const year = new Date().getFullYear();
+const labels =
+  lang === 'zh'
+    ? { nav: '主导航', switchTo: 'Switch to English', wechat: '微信公众号', built: 'Astro · GitHub Pages' }
+    : { nav: 'Main navigation', switchTo: '切换到中文', wechat: 'WeChat', built: 'Built with Astro · GitHub Pages' };
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description ?? SITE.description[lang]} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={altLang} href={new URL(altHref, SITE.url).href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description ?? SITE.description[lang]} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="author" content={SITE.name[lang]} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={`/${lang}/`}>{SITE.name[lang]}</a>
+      <nav class="main" aria-label={labels.nav}>
+        {
+          nav.map((item) => (
+            <a href={item.href} class:list={[{ active: path.startsWith(item.href) }]}>
+              {item.label[lang]}
+            </a>
+          ))
+        }
+      </nav>
+      <a class="lang-switch" href={altHref} hreflang={altLang} aria-label={labels.switchTo}>
+        {lang === 'zh' ? 'EN' : '中文'}
+      </a>
+    </header>
+
+    <main class={wide ? 'wide' : ''}>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <span>© {year} {SITE.name[lang]}</span>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href={SITE.github} rel="me">{SITE.githubHandle}</a>
+      <span>{labels.wechat}: {SITE.wechat}</span>
+      <span style="margin-left:auto">{labels.built}</span>
+    </footer>
+  </body>
+</html>

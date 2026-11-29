@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { interests } from '../../data/cv';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+
+const text = {
+  zh: {
+    title: '关于',
+    p1: '我是尹华敏，现在在东南大学医学院生命健康高等研究院攻读基础医学博士学位（博士二年级），导师是孔艺萌教授。此前我在温州大学获得生物学硕士学位，在哈尔滨医科大学获得生物技术学士学位。',
+    p2: '我的研究围绕「母源环境暴露如何影响子代神经发育」展开：一边用时空转录组和公共队列数据刻画妊娠期免疫/代谢失调的分子轨迹，一边把这些轨迹转成可用的风险预测与候选药物预测工具（NDDP、PREG2NDD）。最近在系统学习三代测序，尤其是 PacBio 数据的读写与甲基化分析。',
+    p3: '这个站点用来整理我的简历、论文和写作。除了学术内容，我也会写一些计算机与训练相关的笔记。',
+    recent: '最近在写',
+    handbook: 'PacBio 学习手册',
+    handbookDesc: '一份从测序原理写到甲基化分析的中文长篇手册，共 12 章。',
+    contact: '联系方式',
+  },
+  en: {
+    title: 'About',
+    p1: 'I am Huamin Yin, a second-year Ph.D. student in Basic Medicine at the Advanced Institute for Life and Health, School of Medicine, Southeast University, advised by Prof. Yimeng Kong. I received my M.Sc. in Biology from Wenzhou University and my B.Sc. in Biotechnology from Harbin Medical University.',
+    p2: 'My research asks how maternal environmental exposures shape offspring neurodevelopment. I use spatiotemporal transcriptomics and public cohort data to map the molecular trajectories of immune and metabolic dysregulation during pregnancy, and turn those trajectories into usable tools for risk prediction and candidate drug prioritisation (NDDP, PREG2NDD). More recently I have been learning long-read sequencing, especially reading and writing PacBio data and calling DNA methylation.',
+    p3: 'This site collects my CV, publications and writing. Besides research notes, I occasionally write about computer systems and training.',
+    recent: 'Currently writing',
+    handbook: 'PacBio Handbook',
+    handbookDesc: 'A long-form Chinese handbook on PacBio sequencing, from the physics to methylation calling, in 12 chapters.',
+    contact: 'Contact',
+  },
+};
+
+const t = text[lang];
+---
+
+<BaseLayout lang={lang} title={t.title}>
+  <h1>{t.title}</h1>
+  <div class="two-col">
+    <div>
+      <p>{t.p1}</p>
+      <p>{t.p2}</p>
+      <p>{t.p3}</p>
+
+      <h2>{lang === 'zh' ? '研究方向' : 'Research interests'}</h2>
+      <ul class="plain">
+        {interests.map((item) => <li>{item[lang]}</li>)}
+      </ul>
+
+      <h2>{t.recent}</h2>
+      <p>
+        <a href={`/${lang}/blog/`}>{lang === 'zh' ? '博客' : 'Blog'}</a>
+        {lang === 'zh' && (
+          <>
+            {' · '}
+            <a href="/zh/handbook/">{t.handbook}</a>
+            <span class="muted"> — {t.handbookDesc}</span>
+          </>
+        )}
+      </p>
+
+      <h2>{t.contact}</h2>
+      <ul class="plain">
+        <li>{lang === 'zh' ? '邮箱' : 'Email'}: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li>GitHub: <a href={SITE.github}>{SITE.githubHandle}</a></li>
+        <li>{lang === 'zh' ? '微信公众号' : 'WeChat official account'}: {SITE.wechat}</li>
+        <li class="muted small">{SITE.affiliation[lang]}</li>
+      </ul>
+    </div>
+    <img class="avatar" src="/portrait.jpg" alt={SITE.name[lang]} width="168" height="168" loading="lazy" />
+  </div>
+</BaseLayout>

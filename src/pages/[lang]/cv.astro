@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Lang } from '../../data/site';
+import { education, interests, skills, software } from '../../data/cv';
+import { publications } from '../../data/publications';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t =
+  lang === 'zh'
+    ? {
+        title: '简历',
+        education: '教育与工作经历',
+        interests: '研究方向',
+        skills: '技能',
+        software: '软件与平台',
+        publications: '论文',
+        allPubs: '查看全部论文',
+        advisors: '导师',
+      }
+    : {
+        title: 'CV',
+        education: 'Education',
+        interests: 'Research interests',
+        skills: 'Skills',
+        software: 'Software & platforms',
+        publications: 'Publications',
+        allPubs: 'See all publications',
+        advisors: 'Advisors',
+      };
+---
+
+<BaseLayout lang={lang} title={t.title}>
+  <h1>{t.title}</h1>
+  <p class="meta">{lang === 'zh' ? '尹华敏 · 基础医学博士研究生' : 'Huamin Yin · Ph.D. student in Basic Medicine'}</p>
+
+  <h2>{t.education}</h2>
+  {
+    education.map((item) => (
+      <div class="entry">
+        <div class="when">{item.period}</div>
+        <div class="what">{item.degree[lang]}</div>
+        <div class="where">{item.org[lang]}</div>
+        {item.advisors && <div class="where small">{item.advisors[lang]}</div>}
+      </div>
+    ))
+  }
+
+  <h2>{t.interests}</h2>
+  <ul class="plain">
+    {interests.map((item) => <li>{item[lang]}</li>)}
+  </ul>
+
+  <h2>{t.skills}</h2>
+  <ul class="plain">
+    {skills.map((item) => <li>{item[lang]}</li>)}
+  </ul>
+
+  <h2>{t.software}</h2>
+  <ul class="plain">
+    {
+      software.map((item) => (
+        <li>
+          <a href={item.url}>{item.name}</a>
+          <span class="where"> — {item.desc[lang]}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>{t.publications}</h2>
+  <ul class="plain">
+    {
+      publications.slice(0, 4).map((pub) => (
+        <li>
+          <span class="small">
+            {pub.title} <span class="muted">· {pub.journal} ({pub.year})</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+  <p><a href={`/${lang}/publications/`}>{t.allPubs} →</a></p>
+</BaseLayout>

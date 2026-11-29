@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import type { Lang } from '../../data/site';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t =
+  lang === 'zh'
+    ? {
+        title: '联系',
+        intro: '学术合作、数据与代码问题，或只是想聊聊，都欢迎邮件联系。',
+        email: '邮箱',
+        github: 'GitHub',
+        wechat: '微信公众号',
+        affiliation: '单位',
+        wechatNote: '公众号会同步更新论文速递与工具教程。',
+      }
+    : {
+        title: 'Contact',
+        intro: 'Email is the best way to reach me — for collaborations, data or code questions, or just to say hi.',
+        email: 'Email',
+        github: 'GitHub',
+        wechat: 'WeChat official account',
+        affiliation: 'Affiliation',
+        wechatNote: 'The official account publishes paper digests and tool tutorials in Chinese.',
+      };
+---
+
+<BaseLayout lang={lang} title={t.title}>
+  <h1>{t.title}</h1>
+  <p class="lede">{t.intro}</p>
+
+  <h2>{t.email}</h2>
+  <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+
+  <h2>{t.github}</h2>
+  <p><a href={SITE.github}>{SITE.githubHandle}</a></p>
+
+  <h2>{t.wechat}</h2>
+  <p>{SITE.wechat}</p>
+  <p class="muted small">{t.wechatNote}</p>
+
+  <h2>{t.affiliation}</h2>
+  <p class="muted">{SITE.affiliation[lang]}</p>
+</BaseLayout>

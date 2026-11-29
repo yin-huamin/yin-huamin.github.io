@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import type { Lang } from '../../../data/site';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const posts = (await getCollection('blog', ({ data }) => data.lang === lang && !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const dateFmt = (d: Date) =>
+  d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-GB', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+
+const t =
+  lang === 'zh'
+    ? { title: '博客', intro: '技术笔记、手册与随笔。', empty: '还没有中文文章。' }
+    : { title: 'Blog', intro: 'Notes, handbooks and essays.', empty: 'No posts in English yet.' };
+---
+
+<BaseLayout lang={lang} title={t.title}>
+  <h1>{t.title}</h1>
+  <p class="lede">{t.intro}</p>
+
+  {
+    posts.length > 0 ? (
+      posts.map((post) => (
+        <div class="entry">
+          <div class="when">
+            {dateFmt(post.data.date)}
+            {post.data.tags.length > 0 && ` · ${post.data.tags.join(' / ')}`}
+          </div>
+          <div>
+            <a href={`/${lang}/blog/${post.id.split('/').pop()}/`}>
+              <span class="what">{post.data.title}</span>
+            </a>
+          </div>
+          {post.data.summary && <p class="muted small">{post.data.summary}</p>}
+        </div>
+      ))
+    ) : (
+      <p class="muted">{t.empty}</p>
+    )
+  }
+</BaseLayout>
