@@ -21,6 +21,20 @@ const altHref =
   (lang === 'zh' ? path.replace(/^\/zh(\/|$)/, '/en$1') : path.replace(/^\/en(\/|$)/, '/zh$1'));
 const altLang = lang === 'zh' ? 'en' : 'zh-CN';
 const year = new Date().getFullYear();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name[lang],
+  alternateName: SITE.name[lang === 'zh' ? 'en' : 'zh'],
+  url: SITE.url,
+  jobTitle: lang === 'zh' ? '基础医学博士研究生' : 'Ph.D. student in Basic Medicine',
+  affiliation: {
+    '@type': 'Organization',
+    name: lang === 'zh' ? '东南大学医学院' : 'Southeast University, School of Medicine',
+  },
+  sameAs: [SITE.github],
+  email: `mailto:${SITE.email}`,
+};
 const labels =
   lang === 'zh'
     ? { nav: '主导航', switchTo: 'Switch to English', wechat: '微信公众号', built: 'Astro · GitHub Pages' }
@@ -41,7 +55,14 @@ const labels =
     <meta property="og:description" content={description ?? SITE.description[lang]} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${SITE.url}/og-image.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={`${SITE.url}/og-image.png`} />
     <meta name="author" content={SITE.name[lang]} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <header class="site-header">
