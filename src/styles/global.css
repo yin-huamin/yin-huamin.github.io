@@ -16,7 +16,9 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+
+::selection { background: var(--ink); color: #ffffff; }
 
 body {
   margin: 0;
@@ -47,9 +49,13 @@ strong { font-weight: 650; }
 /* ---------- header ---------- */
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--paper);
   max-width: var(--wide-max);
   margin: 0 auto;
-  padding: 30px 32px 20px;
+  padding: 26px 32px 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -113,6 +119,16 @@ h1, h2, h3, h4 {
   font-weight: 600;
   letter-spacing: -0.01em;
 }
+/* Windows 上的中文衬线会落到 SimSun，大字号下发虚；中文标题改用无衬线。 */
+:lang(zh) h1,
+:lang(zh) h2,
+:lang(zh) h3,
+:lang(zh) .brand {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+:lang(zh) h1 { line-height: 1.2; }
 h1 { font-size: clamp(2.4rem, 4.2vw, 3.2rem); margin: 0 0 0.3em; }
 h2 {
   font-size: 1.62rem;
@@ -153,11 +169,11 @@ li { margin: 0.35em 0; }
   margin: 0 0 26px;
 }
 .hero-intro {
-  font-size: 1.08rem;
+  font-size: 1.12rem;
   line-height: 1.7;
   color: #333333;
   max-width: 64ch;
-  margin: 0.7em 0 0;
+  margin: 1em 0 0;
 }
 .hero .affiliation {
   font-size: 1.06rem;
@@ -205,6 +221,47 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 3em 0; }
 .pub .links { margin-top: 0.35em; display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; }
 .pub .links a { font-size: 0.9rem; }
 .pub .links .note { color: var(--accent-warm); font-size: 0.88rem; }
+
+/* publications: year rail + readable column */
+.pub-year {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 0 28px;
+  padding: 26px 0 4px;
+  border-top: 1px solid var(--line);
+}
+.pub-year h2 {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.32rem;
+}
+.pub-year .pub-list { max-width: 78ch; }
+@media (max-width: 760px) {
+  .pub-year { grid-template-columns: 1fr; padding-top: 20px; }
+  .pub-year h2 { position: static; margin-bottom: 14px; }
+}
+
+/* back to top */
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 1rem;
+  z-index: 20;
+}
+.to-top:hover { color: var(--ink); border-color: var(--ink); }
 
 /* ---------- article ---------- */
 
@@ -261,7 +318,7 @@ footer.site-footer a:hover { color: var(--ink); }
 /* latest blog cards */
 .post-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 16px;
   margin: 1.2em 0 1.4em;
 }
@@ -269,7 +326,7 @@ footer.site-footer a:hover { color: var(--ink); }
   display: flex;
   flex-direction: column;
   gap: 8px;
-  min-height: 158px;
+  min-height: 200px;
   padding: 18px 18px 16px;
   border: 1px solid var(--line);
   color: var(--ink);
@@ -295,8 +352,10 @@ footer.site-footer a:hover { color: var(--ink); }
 
 @media (max-width: 720px) {
   body { font-size: 17px; }
-  .site-header { padding: 22px 20px 16px; }
-  nav.main { margin-left: 0; gap: 4px 18px; }
+  .site-header { padding: 20px 20px 14px; }
+  .brand { font-size: 1.35rem; }
+  nav.main { margin-left: 0; gap: 4px 14px; }
+  nav.main a { font-size: 1rem; }
   main { padding: 40px 20px 72px; }
   h1 { font-size: clamp(2rem, 8vw, 2.6rem); }
   h2 { font-size: 1.42rem; }

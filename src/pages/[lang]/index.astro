@@ -85,7 +85,10 @@ const intro: Record<Lang, string> = {
               {/yin/i.test(author) ? <strong>{author}</strong> : author}
             </>
           ))}
-          {pub.etal ? ', et al.' : ''} · <em>{pub.journal}</em> ({pub.year}){formatRest(pub)}
+          {pub.etal ? ', et al.' : ''}
+        </div>
+        <div class="venue">
+          <em>{pub.journal}</em> ({pub.year}){formatRest(pub)}
         </div>
         <div class="links">
           {pub.doi && <a href={`https://doi.org/${pub.doi}`}>DOI</a>}
