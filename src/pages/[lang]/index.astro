@@ -37,6 +37,11 @@ const labels = {
   zh: { latest: '最新博客', more: '阅读更多', papers: '论文', note: '笔记' },
   en: { latest: 'Latest blog', more: 'Read more', papers: 'Publications', note: 'Notes' },
 };
+
+const intro: Record<Lang, string> = {
+  zh: '我的工作是在复杂疾病中开发生物统计与生物信息学方法。目前的研究方向为长读长测序与宏多组学，包括宏基因组、宏表观组与基因组拼装方法开发。',
+  en: 'I develop biostatistical and bioinformatics methods for complex diseases. My current research focuses on long-read sequencing and meta-omics — metagenomics, metagenomic epigenomics, and methods for genome assembly.',
+};
 ---
 
 <BaseLayout lang={lang}>
@@ -44,6 +49,7 @@ const labels = {
     <p class="affiliation-top">{affiliationTop[lang]}</p>
     <div class="hero-rule"></div>
     <h1>{SITE.name[lang]}</h1>
+    <p class="hero-intro">{intro[lang]}</p>
   </section>
 
   {

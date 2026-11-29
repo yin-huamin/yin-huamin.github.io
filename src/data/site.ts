@@ -37,14 +37,12 @@ export const SITE = {
 
 export const NAV: Record<Lang, { label: Record<Lang, string>; href: string }[]> = {
   en: [
-    { label: { en: 'About', zh: '关于' }, href: '/en/about/' },
     { label: { en: 'CV', zh: '简历' }, href: '/en/cv/' },
     { label: { en: 'Publications', zh: '论文' }, href: '/en/publications/' },
     { label: { en: 'Blog', zh: '博客' }, href: '/en/blog/' },
     { label: { en: 'Contact', zh: '联系' }, href: '/en/contact/' },
   ],
   zh: [
-    { label: { en: 'About', zh: '关于' }, href: '/zh/about/' },
     { label: { en: 'CV', zh: '简历' }, href: '/zh/cv/' },
     { label: { en: 'Publications', zh: '论文' }, href: '/zh/publications/' },
     { label: { en: 'Blog', zh: '博客' }, href: '/zh/blog/' },
