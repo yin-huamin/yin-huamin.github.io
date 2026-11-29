@@ -45,6 +45,8 @@ public/
 | 手册章节 | 改 `src/content/handbook/*.md`（源文件在 `03_blog/PACBIO学习手册/src/`，拷贝覆盖即可） |
 | 站点信息 | 改 `src/data/site.ts` |
 
+详细交接规则（支持什么格式、图片怎么放、校验在哪一步失败）见 [docs/CONTENT.md](docs/CONTENT.md)，新文章模板见 `templates/blog-post.md`。
+
 ## 本地预览
 
 ```bash

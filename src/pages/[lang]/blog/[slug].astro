@@ -13,15 +13,22 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const lang = post.data.lang as Lang;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
 const dateFmt = post.data.date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-GB', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
+const otherLang = lang === 'zh' ? 'en' : 'zh';
 ---
 
-<BaseLayout lang={lang} title={post.data.title} description={post.data.summary}>
+<BaseLayout
+  lang={lang}
+  title={post.data.title}
+  description={post.data.summary}
+  otherLangHref={`/${otherLang}/blog/`}
+>
   <article>
     <h1>{post.data.title}</h1>
     <p class="meta">
@@ -34,8 +41,48 @@ const dateFmt = post.data.date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-
         </span>
       )}
     </p>
+
+    {
+      toc.length >= 6 && (
+        <details class="post-toc">
+          <summary>{lang === 'zh' ? '目录' : 'Contents'}</summary>
+          <ol>
+            {toc.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )
+    }
+
     <Content />
   </article>
   <hr />
   <p><a href={`/${lang}/blog/`}>← {lang === 'zh' ? '返回博客' : 'Back to blog'}</a></p>
 </BaseLayout>
+
+<style>
+  .post-toc {
+    margin: 1.6em 0 2em;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #f7f5f0;
+    font-size: 0.92rem;
+  }
+  .post-toc summary {
+    cursor: pointer;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .post-toc ol {
+    margin: 0.8em 0 0.2em;
+    padding-left: 1.4em;
+  }
+  .post-toc li {
+    margin: 0.18em 0;
+  }
+</style>

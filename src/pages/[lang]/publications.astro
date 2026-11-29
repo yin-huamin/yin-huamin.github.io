@@ -21,6 +21,15 @@ for (const pub of publications) {
   byYear.set(pub.year, list);
 }
 const years = [...byYear.keys()].sort((a, b) => b - a);
+
+// " , 17 (1) : 25" spacing has to be assembled as one string, not sibling expressions.
+function restOf(pub: Publication) {
+  let s = '';
+  if (pub.volume) s += `, ${pub.volume}`;
+  if (pub.issue) s += `(${pub.issue})`;
+  if (pub.pages) s += `: ${pub.pages}`;
+  return s;
+}
 ---
 
 <BaseLayout lang={lang} title={t.title}>
@@ -41,10 +50,7 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
                   {/yin/i.test(a) ? <strong>{a}</strong> : a}
                 </>
               ))}
-              {pub.etal ? ', et al.' : ''} · <em>{pub.journal}</em> ({pub.year})
-              {pub.volume ? `, ${pub.volume}` : ''}
-              {pub.issue ? `(${pub.issue})` : ''}
-              {pub.pages ? `: ${pub.pages}` : ''}
+              {pub.etal ? ', et al.' : ''} · <em>{pub.journal}</em> ({pub.year}){restOf(pub)}
             </div>
             <div class="links">
               {pub.doi && <a href={`https://doi.org/${pub.doi}`}>DOI</a>}
