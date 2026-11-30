@@ -9,7 +9,7 @@
 | 新博客文章 | `.md`（首选）或 `.docx` | `新的文章.md`、`实验笔记.docx` |
 | CV 变动 | 一段中文/英文说明，或更新后的简历 | 「加了 2026 年的 XXX 奖学金」 |
 | 新论文 | 标题或 DOI，或直接给引用串 | 「接受在 XX 期刊，DOI 10.xxxx/yyy」 |
-| 手册章节修订 | `.md`（章节文件或整书） | `03_blog/PACBIO学习手册/src/11-ch11.md` |
+| 手册章节修订 | `.md`（章节文件） | `project-02-PacBioStudyBook/src/content/book/ch11.md` |
 | 图片 | `.png` / `.jpg`（原图即可，我来压） | 实验图、截图 |
 
 **文件名不重要，标题我会从正文或你的一句话里取。** 但请在文件里保留标题、日期（如果重要）、以及希望出现的标签。
@@ -21,11 +21,11 @@
    - 博客 → `src/content/blog/zh/<slug>.md`（英文 → `blog/en/`）
    - 论文 → `src/data/publications.ts` 追加一条，DOI / PMID 走 Crossref 与 PubMed 核对
    - CV → `src/data/cv.ts`（中英字段同时改）
-   - 手册 → `src/content/handbook/*.md`（同步源文件到 `03_blog/PACBIO学习手册/src/`）
+   - 手册 → 手册仓库 `project-02-PacBioStudyBook/src/content/book/*.md`（直接在仓库里改，不再走生成脚本）
 3. **图片本地化**：图片下载/复制到 `public/images/blog/<slug>/`，统一转 WebP、宽度上限 1400 px、带懒加载。**不引用外链**（语雀/微信/知网的外链会失效或防盗链）。
 4. **校验**：front matter 字段由 `src/content.config.ts` 的 schema 强制检查，字段错了 `npm run build` 直接失败，不会静默发布半成品。
 5. **本地预览**：`npm run dev` → 你看 `http://127.0.0.1:4321/zh/...` 确认。
-6. **提交 + 推送**：commit 信息说明改了什么；推 `main` 后 GitHub Actions 自动构建部署。
+6. **提交 + 推送**：commit 信息说明改了什么；主站推 `master`、手册推 `main`，GitHub Actions 自动构建部署。
 7. **线上核对**：部署完成后检查线上页面的状态码、图片、跳转。
 
 ## 3. 博客 front matter 字段
@@ -47,11 +47,11 @@ legacyUrl: "https://..."   # 选填，旧站原文链接
 - 目录：`public/images/blog/<slug>/001.webp`
 - 文中引用：`![](/images/blog/<slug>/001.webp)`
 - 宽度 ≤ 1400 px、体积尽量 < 300 KB；截图优先 WebP。
-- 手册配图：`public/handbook/figures/`，文中用 `/handbook/figures/figNN.svg`。
+- 手册配图：`project-02-PacBioStudyBook/public/figures/`，文中用 `/pacbio-book/figures/figNN.svg`。
 
 ## 5. 发布与回滚
 
-- 发布：`main` 分支推送即触发 `.github/workflows/deploy.yml`。
+- 发布：主站 `master`、手册 `main` 推送即触发各自仓库的 `.github/workflows/deploy.yml`。
 - 回滚：`git revert <commit>` 再推，或把 `main` 重置到上一个提交后强推。
 - 旧站快照：git tag `legacy-hexo-2023`（2023 年的 Hexo 版本）。
 

@@ -40,6 +40,8 @@ public/images/metagenome-bioin.webp  Hero 右上角徽标（透明，562×544）
 
 博客文章目前只有中文（`lang: zh`），英文站直接复用同一批文章（卡片链接指向 `/zh/blog/<slug>/`）。
 
+手册站在**另一个仓库** `D:\project\project-02-PacBioStudyBook`（远程仍叫 `pacbio-book`）：内容源是 `src/content/book/*.md`，直接编辑提交即可；配图在 `public/figures/`。主站目录里的 `03_blog/PACBIO学习手册/` 是迁移前的旧稿（未进 git），仅作存档。
+
 ## 4. 设计系统：Discover（refero style）
 
 来自 skill `design-taste-frontend` 的 `refero-styles/Discover`。核心 token（`src/styles/global.css`）：
@@ -76,7 +78,7 @@ public/images/metagenome-bioin.webp  Hero 右上角徽标（透明，562×544）
 | `make_og.py` | 生成 `public/og-image.png`（1200×630，PIL + 系统字体） |
 | `convert_legacy.py` | 旧站两篇博客 → Markdown + 图片转 WebP（一次性迁移用） |
 
-手册站里还有一个 `tools/build-content.py`（已在 `pacbio-book` 仓库中）：从主站仓库的 `03_blog/PACBIO学习手册/src/*.md` 生成章节 Markdown 并复制配图，路径是写死的本机路径。
+手册站里还有一个 `tools/build-content.py`（在 `pacbio-book` 仓库中）：**一次性迁移脚本**，2026-11-29 从主站 `03_blog/` 旧稿生成初版章节用；现在手册的内容源是 `project-02-PacBioStudyBook/src/content/book/`，**不要再运行这个脚本**（会整体覆盖手改内容）。
 
 ## 7. 本机环境与坑（重要）
 
@@ -96,6 +98,7 @@ public/images/metagenome-bioin.webp  Hero 右上角徽标（透明，562×544）
 5. **英文站复用中文文章**：不强制翻译正文，只翻译界面文案与标题。
 6. **风格定为 Discover**：白底近黑 + 单一珊瑚强调 + 32px 软卡片 + Geist；用户先后否掉了"米色纸+衬线"（第一版）和"纯黑白无彩色"（第二版）。
 7. **首页 Hero 徽标**：用户反复调位置后定稿为右上、半透明 50%、贴视口右侧 220px。
+8. **手册内容源 = 手册仓库的 `src/content/book/`**：直接编辑、提交推送即可；`03_blog/PACBIO学习手册/src/` 是迁移前的旧稿（未进 git），`tools/build-content.py` 只作一次性迁移记录保留，不再运行。
 
 ## 9. 后续可做（按优先级）
 
