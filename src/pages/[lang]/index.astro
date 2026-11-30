@@ -38,8 +38,8 @@ const intro: Record<Lang, string> = {
 };
 
 const labels = {
-  zh: { latest: '最新博客', handbook: '手册', blog: '博客', papers: '论文' },
-  en: { latest: 'Last Blogs', handbook: 'Handbook', blog: 'Blog', papers: 'Publications' },
+  zh: { latest: '最新博客', handbook: '手册', tool: '工具', blog: '博客', papers: '论文', daily: '每日更新' },
+  en: { latest: 'Last Blogs', handbook: 'Handbook', tool: 'Tool', blog: 'Blog', papers: 'Publications', daily: 'Updated daily' },
 };
 
 const cards = [
@@ -48,6 +48,18 @@ const cards = [
     kicker: labels[lang].handbook,
     date: dateFmt(new Date(SITE.book.date)),
     href: SITE.book.url,
+  },
+  {
+    title: SITE.gpython.title[lang],
+    kicker: labels[lang].handbook,
+    date: dateFmt(new Date(SITE.gpython.date)),
+    href: SITE.gpython.url,
+  },
+  {
+    title: SITE.meta.title[lang],
+    kicker: labels[lang].tool,
+    date: labels[lang].daily,
+    href: SITE.meta.url,
   },
   ...posts.map((post) => ({
     title: post.data.title,

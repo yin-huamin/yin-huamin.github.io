@@ -25,7 +25,7 @@
 ## 3. 目录与内容模型
 
 ```
-src/data/site.ts          站点信息、导航、中英文案（含手册站地址 SITE.book）
+src/data/site.ts          站点信息、导航、中英文案（含手册/工具站地址 SITE.book、SITE.gpython、SITE.meta）
 src/data/cv.ts            教育、技能、软件与平台（中英双语字段）
 src/data/publications.ts  7 篇论文（DOI/PMID 已核对 + formatRest 卷期页格式化）
 src/data/publications.ts  另含 yinsPosition 备注
@@ -63,10 +63,10 @@ public/images/metagenome-bioin.webp  Hero 右上角徽标（透明，562×544）
 
 ## 5. 页面清单
 
-- 首页 `/`（跳 `/en/`）、`/en/`、`/zh/`：单位行 → 灰线 → 名字 → 简介 → 「最新博客」三张卡（手册 + 两篇旧文）→ 「论文」三篇代表作 + 全部 7 篇。
+- 首页 `/`（跳 `/en/`）、`/en/`、`/zh/`：单位行 → 灰线 → 名字 → 简介 → 「最新博客」五张卡（PacBio 手册、Genomic Python 手册、宏基因组文献索引、两篇旧文；三列布局自然排成 3+2）→ 「论文」三篇代表作 + 全部 7 篇。
 - `/zh/cv/`：教育（含导师）、技能、软件与平台、论文入口；顶部一句「简历 PDF 版本可通过邮件索要」。
 - `/zh/publications/`：年份栏 + 每篇左侧首页缩略图 + 作者/期刊/卷期页 + DOI/PubMed。
-- `/zh/blog/`：一行一条卡片（手册 + 两篇），无 tag；文章页保留日期与「原文」链接。
+- `/zh/blog/`：一行一条卡片（两本手册 + 两篇旧文），无 tag；文章页保留日期与「原文」链接。
 - `/zh/contact/`：邮箱、GitHub、公众号、单位一行。
 - 手册站：14 页（导读、第 1–12 章、附录），56px 工具栏 + 360px 树形侧栏 + 860px 正文 + Pagefind 搜索；配图在 `public/figures/`。
 

@@ -26,6 +26,23 @@ export const SITE = {
       en: 'A long-form Chinese handbook on PacBio sequencing, from the physics to methylation calling, in 12 chapters.',
     },
   },
+  gpython: {
+    url: 'https://yin-huamin.github.io/gpython-book/',
+    title: { zh: '基因组拼装 Python 入门', en: 'Genomic Python Handbook' },
+    date: '2026-11-29',
+    desc: {
+      zh: '写给有 R 基础、零 Python 的生物学研究生的入门书：从变量与字符串讲到 k-mer、de Bruijn graph 与基因组组装，共 25 章、5 篇。',
+      en: 'A Python primer for biologists coming from R — variables and strings through k-mer, de Bruijn graphs and genome assembly. 25 chapters.',
+    },
+  },
+  meta: {
+    url: 'https://meta.seubiomed.com/',
+    title: { zh: '宏基因组文献索引', en: 'Metagenome Literature Index' },
+    desc: {
+      zh: '每日汇总宏基因组、耐药与基因组拼装论文，AI 中文摘要 + 期刊指标。',
+      en: 'Daily index of metagenomics, antimicrobial resistance and genome assembly papers, with Chinese summaries and journal metrics.',
+    },
+  },
   affiliation: {
     en: 'Ph.D. student (Grade 2) in Basic medical science · Advanced Institute for Life and Health, School of Medicine, Southeast University',
     zh: '基础医学 在读博士研究生（博士二年级）· 东南大学医学院生命健康高等研究院',

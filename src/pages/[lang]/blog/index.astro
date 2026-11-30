@@ -33,6 +33,13 @@ const items = [
     date: dateFmt(new Date(SITE.book.date)),
     href: SITE.book.url,
   },
+  {
+    title: SITE.gpython.title[lang],
+    kicker: labels[lang].handbook,
+    summary: SITE.gpython.desc[lang],
+    date: dateFmt(new Date(SITE.gpython.date)),
+    href: SITE.gpython.url,
+  },
   ...posts.map((post) => ({
     title: post.data.title,
     kicker: labels[lang].blog,
