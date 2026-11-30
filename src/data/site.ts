@@ -37,7 +37,7 @@ export const SITE = {
   },
   meta: {
     url: 'https://meta.seubiomed.com/',
-    title: { zh: '宏基因组文献索引', en: 'Metagenome Literature Index' },
+    title: { zh: '宏基因组文献索引', en: 'Metagenome Paper Track' },
     desc: {
       zh: '每日汇总宏基因组、耐药与基因组拼装论文，AI 中文摘要 + 期刊指标。',
       en: 'Daily index of metagenomics, antimicrobial resistance and genome assembly papers, with Chinese summaries and journal metrics.',
