@@ -99,6 +99,7 @@ public/images/metagenome-bioin.webp  Hero 右上角徽标（透明，562×544）
 6. **风格定为 Discover**：白底近黑 + 单一珊瑚强调 + 32px 软卡片 + Geist；用户先后否掉了"米色纸+衬线"（第一版）和"纯黑白无彩色"（第二版）。
 7. **首页 Hero 徽标**：用户反复调位置后定稿为右上、半透明 50%、贴视口右侧 220px。
 8. **手册内容源 = 手册仓库的 `src/content/book/`**：直接编辑、提交推送即可；`03_blog/PACBIO学习手册/src/` 是迁移前的旧稿（未进 git），`tools/build-content.py` 只作一次性迁移记录保留，不再运行。
+9. **许可证 = MITNC-1.0（MIT + NO CLAUDE）**：两个仓库都加了 `LICENSE`（版权行 Huamin Yin 2026，取自 the-shop/mitnc）。`package.json` 写 `SEE LICENSE IN LICENSE`；README 标明第三方素材不在许可内。source-available，非 OSI 开源。`public/robots.txt` 同时拒了 ClaudeBot / Claude-Web / Claude-User / Claude-SearchBot / anthropic-ai。
 
 ## 9. 后续可做（按优先级）
 

@@ -1,5 +1,7 @@
 # Huamin Yin · Personal Site
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 中英双语个人学术网站（Astro 5 静态站点），另有独立的《PacBio 学习手册》站点。
 
 - 主页：<https://yin-huamin.github.io/>（根路径跳 `/en/`，中文 `/zh/`）
@@ -74,3 +76,10 @@ npm run build    # 生成 dist/
 - `00_publish/`、`01_photo/`、`02_cv/`、`03_blog/`、`materials/` 是原始素材，被 `.gitignore` 排除，不进入公开仓库。
 - 论文 PDF 不公开托管；页面上只放 DOI / PubMed 链接与第 1 页缩略图。
 - 手册不提供 PDF 下载。
+
+## License
+
+原创代码与内容采用 **MIT + NO CLAUDE License（MITNC-1.0）**，见 [LICENSE](LICENSE)。SPDX：`LicenseRef-MITNC-1.0`。这是 source-available 许可（非 OSI 开源），对 Anthropic / PBC 及其关联方不授予任何权利。
+
+- 第三方素材不在本许可范围内：`public/images/papers/*.webp` 是各出版社论文的第 1 页（版权归各期刊/出版社）；`src/content/blog/zh/computer-systems.md` 一文注明为阅读《图解计算机系统》后整理的笔记，文字与插图版权归原作者。
+- 依赖（Astro、Pagefind、Geist 字体等）保留各自许可证。
