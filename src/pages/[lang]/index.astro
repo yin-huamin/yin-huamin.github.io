@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
 import { SITE } from '../../data/site';
 import type { Lang } from '../../data/site';
+import { getBlogPosts } from '../../data/posts';
 import { publications, formatRest } from '../../data/publications';
 
 export function getStaticPaths() {
@@ -16,9 +16,7 @@ const featured = featuredIds
   .map((id) => publications.find((pub) => pub.id === id))
   .filter((pub) => pub !== undefined);
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+const posts = (await getBlogPosts()).slice(0, 3);
 
 const dateFmt = (d: Date) =>
   d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-GB', {
@@ -62,10 +60,10 @@ const cards = [
     href: SITE.meta.url,
   },
   ...posts.map((post) => ({
-    title: post.data.title,
+    title: post.title,
     kicker: labels[lang].blog,
-    date: dateFmt(post.data.date),
-    href: `/zh/blog/${post.id.split('/').pop()}/`,
+    date: dateFmt(post.date),
+    href: `/zh/blog/${post.slug}/`,
   })),
 ];
 ---

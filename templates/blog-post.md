@@ -7,9 +7,10 @@ tags: ["笔记"]
 draft: true
 ---
 
-<!-- 用法：复制本文件到 03_blog/<slug>.md（直接放 03_blog 顶层，不要放子文件夹），
+<!-- 用法：复制本文件到 03_blog/<slug>/index.md（一篇一个文件夹），
      改好标题 / 日期 / 摘要，把上面的 draft: true 改成 false（或删掉这一行）后才会显示在网页上。
-     图片放 public/images/blog/<slug>/，正文用 ![](/images/blog/<slug>/01.webp) 引用。 -->
+     图片放同一文件夹的 images/ 里，正文用 ![](./images/01.webp) 引用。
+     整页 HTML 的博客不走这个模板：用 03_blog/<slug>/index.html + meta.json。 -->
 
 正文从这里开始。
 

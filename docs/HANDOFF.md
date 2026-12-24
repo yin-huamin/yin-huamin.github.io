@@ -25,8 +25,12 @@
 ## 3. 目录与内容模型
 
 ```
-03_blog/*.md              博客文章（内容源，直接改这里；加载器只读这一层的 *.md）
+03_blog/<slug>/index.md   博客文章（Markdown，直接改这里）；配图在 03_blog/<slug>/images/
+03_blog/<slug>/index.html 整页 HTML 博客（原样输出）+ meta.json（列表元数据）
 03_blog/PACBIO学习手册/    独立手册的旧稿（未进 git）
+src/data/posts.ts         博客列表数据源（Markdown + HTML 博客合并、按日期倒序）
+src/data/htmlPosts.ts     扫描 03_blog/*/index.html
+src/pages/zh/blog/[htmlpost].astro  整页 HTML 博客页面（原样输出 index.html）
 src/data/site.ts          站点信息、导航、中英文案（含手册/工具站地址 SITE.book、SITE.gpython、SITE.meta）
 src/data/cv.ts            教育、技能、软件与平台（中英双语字段）
 src/data/publications.ts  7 篇论文（DOI/PMID 已核对 + formatRest 卷期页格式化）
@@ -41,7 +45,12 @@ public/images/metagenome-bioin.webp  Hero 右上角徽标（透明，562×544）
 
 博客文章目前只有中文（`lang: zh`），英文站直接复用同一批文章（卡片链接指向 `/zh/blog/<slug>/`）。
 
-**博客位置（2026-12-24 起）**：`03_blog/*.md` 是博客内容的唯一来源，`src/content.config.ts` 的 glob loader 指向 `base: './03_blog', pattern: '*.md'`（只匹配顶层文件，子目录不参与）。博客配图仍在 `public/images/blog/<slug>/`。`.gitignore` 只排除 `03_blog/PACBIO学习手册/`，博客 md 已纳入 git。
+**博客位置（2026-12-24 第二次调整后）**：所有博客都在 `03_blog/<slug>/` 文件夹里，一篇一个文件夹。
+
+- Markdown 博客：`03_blog/<slug>/index.md` + 配图 `03_blog/<slug>/images/`（md 内用相对路径 `./images/xxx.webp`，Astro 构建时优化）；glob loader 为 `base: './03_blog', pattern: '*/index.md'`，id 形如 `<slug>/index`，取 slug 用 `id.split('/')[0]`。
+- 整页 HTML 博客：`03_blog/<slug>/index.html`（字节级原样输出，SHA256 与源文件一致）+ `meta.json`（title/date/summary 供列表用）；由 `src/pages/zh/blog/[htmlpost].astro` 用 `set:html` 输出。目前只有 `yinshi-chunqiu`（尹氏春秋溯源，原文来自 `C:\Users\yinhm\Downloads\尹氏春秋.html`，未改内容）。
+- 列表：首页与博客页都用 `src/data/posts.ts` 的 `getBlogPosts()`（Markdown 集合 + 带 meta.json 的 HTML 博客，按日期倒序）。`src/data/posts.ts` 用 `import.meta.glob('/03_blog/*/meta.json')` 自动发现 HTML 博客。
+- `.gitignore` 只排除 `03_blog/PACBIO学习手册/`；博客 md/images/html/json 均已纳入 git。旧的 `public/images/blog/` 已删除（图片进了各自博客文件夹）。
 
 手册站在**另一个仓库** `D:\project\project-02-PacBioStudyBook`（远程仍叫 `pacbio-book`）：内容源是 `src/content/book/*.md`，直接编辑提交即可；配图在 `public/figures/`。主站目录里的 `03_blog/PACBIO学习手册/` 是迁移前的旧稿（未进 git），仅作存档。
 

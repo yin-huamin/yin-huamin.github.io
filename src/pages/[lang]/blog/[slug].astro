@@ -6,7 +6,7 @@ import type { Lang } from '../../../data/site';
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map((post) => ({
-    params: { lang: post.data.lang, slug: post.id.split('/').pop() },
+    params: { lang: post.data.lang, slug: post.id.split('/')[0] },
     props: { post },
   }));
 }

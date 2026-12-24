@@ -53,27 +53,27 @@ legacyUrl: "https://yin-huamin.github.io/2023/10/16/%E5%81%A5%E8%BA%AB%E8%AE%A1%
 
 腿不要向后，挺腰，脚放在身体前侧，往上荡
 
-![](/images/blog/fitness-plan/001.webp)
+![](./images/001.webp)
 
 启动时侧面观察， 盆后倾，腹直肌收紧，腿放松不完全伸直，与髋同高
 
-![](/images/blog/fitness-plan/002.webp)
+![](./images/002.webp)
 
 ##### 动作示范：
 
 固定肩，沉肩，抬时手掌向前推。正面8次。骨盆后倾，起来时呼气，腹下压
 
-![](/images/blog/fitness-plan/003.webp)
+![](./images/003.webp)
 
-![](/images/blog/fitness-plan/004.webp)
+![](./images/004.webp)
 
-![](/images/blog/fitness-plan/005.webp)
+![](./images/005.webp)
 
 侧面8次+8次
 
-![](/images/blog/fitness-plan/006.webp)
+![](./images/006.webp)
 
-![](/images/blog/fitness-plan/007.webp)
+![](./images/007.webp)
 
 #### 悬撑举腿
 
@@ -87,9 +87,9 @@ legacyUrl: "https://yin-huamin.github.io/2023/10/16/%E5%81%A5%E8%BA%AB%E8%AE%A1%
 
 向上时呼气，下时不缩肩，颈椎尽量无动作。
 
-![](/images/blog/fitness-plan/008.webp)
+![](./images/008.webp)
 
-![](/images/blog/fitness-plan/009.webp)
+![](./images/009.webp)
 
 #### 超级组
 
@@ -99,21 +99,21 @@ legacyUrl: "https://yin-huamin.github.io/2023/10/16/%E5%81%A5%E8%BA%AB%E8%AE%A1%
 
 小腿抬过膝盖，大腿保持垂直地面，抬头时呼气，腹部向下压。手放在脖子后，整个胸不要成为一体，主要目的是卷腹。
 
-![](/images/blog/fitness-plan/010.webp)
+![](./images/010.webp)
 
 后侧要压在垫子上
 
-![](/images/blog/fitness-plan/011.webp)
+![](./images/011.webp)
 
 支撑保持股盆后倾， 向前顶前锯肌，肚子向里收
 
-![](/images/blog/fitness-plan/012.webp)
+![](./images/012.webp)
 
 ##### 动作示范：
 
 双手抱头向后，上卷腹，呼气腹部下压，背不离地。20次。
 
-![](/images/blog/fitness-plan/013.webp)
+![](./images/013.webp)
 
 支撑保持股盆后倾， 向前顶前锯肌，肚子向里收，保持30秒（45s/1分钟）。  
 前锯肌，核心非常酸，腿松弛

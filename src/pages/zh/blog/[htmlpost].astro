@@ -1,0 +1,14 @@
+---
+// 整页 HTML 博客：03_blog/<slug>/index.html 原样输出到 /zh/blog/<slug>/
+// （普通 Markdown 博客走 src/pages/[lang]/blog/[slug].astro，同一个 slug 不要两边都有）
+import { getHtmlPostSlugs, readHtmlPost } from '../../../data/htmlPosts';
+
+export function getStaticPaths() {
+  return getHtmlPostSlugs().map((slug) => ({ params: { htmlpost: slug } }));
+}
+
+const slug = Astro.params.htmlpost as string;
+const html = readHtmlPost(slug);
+---
+
+<Fragment set:html={html} />
