@@ -18,7 +18,7 @@
 
 1. **转格式**：`.docx` → Markdown（保留标题层级、列表、表格、代码块；图片抽出）。
 2. **落内容**：
-   - 博客 → `src/content/blog/zh/<slug>.md`（英文 → `blog/en/`）
+   - 博客 → `03_blog/<slug>.md`（直接放在 03_blog 顶层；加载器只读这一层的 `*.md`）
    - 论文 → `src/data/publications.ts` 追加一条，DOI / PMID 走 Crossref 与 PubMed 核对
    - CV → `src/data/cv.ts`（中英字段同时改）
    - 手册 → 手册仓库 `project-02-PacBioStudyBook/src/content/book/*.md`（直接在仓库里改，不再走生成脚本）
@@ -45,7 +45,7 @@ legacyUrl: "https://..."   # 选填，旧站原文链接
 ## 4. 图片规范
 
 - 目录：`public/images/blog/<slug>/001.webp`
-- 文中引用：`![](/images/blog/<slug>/001.webp)`
+- 文中引用：`![](/images/blog/<slug>/001.webp)`（博客图片仍放在 `public/`，不在 03_blog 里）
 - 宽度 ≤ 1400 px、体积尽量 < 300 KB；截图优先 WebP。
 - 手册配图：`project-02-PacBioStudyBook/public/figures/`，文中用 `/pacbio-book/figures/figNN.svg`。
 
@@ -62,6 +62,7 @@ legacyUrl: "https://..."   # 选填，旧站原文链接
 | `src/content/` | 已发布内容 | 是 |
 | `src/data/` | 结构化数据（CV、论文、站点信息） | 是 |
 | `public/images/` | 已优化图片 | 是 |
-| `02_cv/`、`03_blog/`、`00_publish/`、`01_photo/`、`materials/` | 原始素材与草稿 | 否（`.gitignore`） |
+| `03_blog/` | 博客文章（`*.md`） | 是（`03_blog/PACBIO学习手册/` 除外） |
+| `02_cv/`、`00_publish/`、`01_photo/`、`materials/` | 原始素材与草稿 | 否（`.gitignore`） |
 
 原始素材不进仓库的原因：仓库是公开的（GitHub Pages 免费版要求公开仓库），论文 PDF、生活照原图、草稿都不该被公开索引。

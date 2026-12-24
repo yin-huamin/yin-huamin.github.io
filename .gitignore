@@ -7,7 +7,7 @@ materials/
 00_publish/
 01_photo/
 02_cv/
-03_blog/
+03_blog/PACBIO学习手册/
 *.log
 .DS_Store
 Thumbs.db
