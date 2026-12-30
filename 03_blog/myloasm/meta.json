@@ -1,0 +1,5 @@
+{
+  "title": "Myloasm 深度解读：从多态 k-mer 到菌株级宏基因组组装",
+  "date": "2026-12-30",
+  "summary": "基于组会 PPT 与原论文，图解 SNPmer、double chaining 和概率路径模型如何实现高分辨率宏基因组组装。"
+}

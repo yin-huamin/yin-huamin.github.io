@@ -8,6 +8,10 @@ materials/
 01_photo/
 02_cv/
 03_blog/PACBIO学习手册/
+03_blog/myloasm/*.pdf
+03_blog/myloasm/*.ppt
+03_blog/myloasm/*.pptx
+03_blog/myloasm/README.txt
 *.log
 .DS_Store
 Thumbs.db
