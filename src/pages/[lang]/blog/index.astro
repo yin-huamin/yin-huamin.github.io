@@ -1,69 +1,17 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { SITE } from '../../../data/site';
+import Writing from '../../../components/Writing.astro';
 import type { Lang } from '../../../data/site';
-import { getBlogPosts } from '../../../data/posts';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
 }
 
 const { lang } = Astro.params as { lang: Lang };
-const posts = await getBlogPosts();
-
-const dateFmt = (d: Date) =>
-  d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-GB', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
-
-const labels = {
-  zh: { title: '博客', intro: '技术笔记、手册与随笔。', handbook: '手册', blog: '博客' },
-  en: { title: 'Blog', intro: 'Notes, handbooks and essays.', handbook: 'Handbook', blog: 'Blog' },
-};
-
-const items = [
-  {
-    title: SITE.book.title[lang],
-    kicker: labels[lang].handbook,
-    summary: SITE.book.desc[lang],
-    date: dateFmt(new Date(SITE.book.date)),
-    href: SITE.book.url,
-  },
-  {
-    title: SITE.gpython.title[lang],
-    kicker: labels[lang].handbook,
-    summary: SITE.gpython.desc[lang],
-    date: dateFmt(new Date(SITE.gpython.date)),
-    href: SITE.gpython.url,
-  },
-  ...posts.map((post) => ({
-    title: post.title,
-    kicker: labels[lang].blog,
-    summary: post.summary,
-    date: dateFmt(post.date),
-    href: `/zh/blog/${post.slug}/`,
-  })),
-];
+const title = lang === 'zh' ? '博客与资源' : 'Blog & resources';
 ---
 
-<BaseLayout lang={lang} title={labels[lang].title} wide={true}>
-  <h1>{labels[lang].title}</h1>
-  <p class="lede">{labels[lang].intro}</p>
-
-  <div class="post-list">
-    {
-      items.map((item) => (
-        <a class="post-row" href={item.href}>
-          <div class="post-row-main">
-            <div class="post-row-kicker">{item.kicker}</div>
-            <div class="post-row-title">{item.title}</div>
-            {item.summary && <div class="post-row-summary">{item.summary}</div>}
-          </div>
-          <div class="post-row-date">{item.date}</div>
-        </a>
-      ))
-    }
-  </div>
+<BaseLayout lang={lang} title={title} wide>
+  <h1>{title}</h1>
+  <Writing lang={lang} />
 </BaseLayout>

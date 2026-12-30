@@ -19,6 +19,7 @@ const dateFmt = post.data.date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-
   year: 'numeric',
   month: 'long',
   day: 'numeric',
+  timeZone: 'UTC',
 });
 const otherLang = lang === 'zh' ? 'en' : 'zh';
 ---
@@ -32,7 +33,7 @@ const otherLang = lang === 'zh' ? 'en' : 'zh';
   <article>
     <h1>{post.data.title}</h1>
     <div class="meta-line">
-      <span>{dateFmt}</span>
+      <time datetime={post.data.date.toISOString()}>{dateFmt}</time>
       {post.data.legacyUrl && <a href={post.data.legacyUrl}>{lang === 'zh' ? '原文' : 'original'}</a>}
     </div>
 
@@ -54,25 +55,33 @@ const otherLang = lang === 'zh' ? 'en' : 'zh';
     <Content />
   </article>
   <hr />
-  <p><a href={`/${lang}/blog/`}>← {lang === 'zh' ? '返回博客' : 'Back to blog'}</a></p>
-  <a class="to-top" href="#top" aria-label={lang === 'zh' ? '回到顶部' : 'Back to top'}>↑</a>
+  <div class="article-links">
+    <a href={`/${lang}/blog/`}>← {lang === 'zh' ? '返回博客' : 'Back to blog'}</a>
+    <a class="to-top" href="#top" aria-label={lang === 'zh' ? '回到顶部' : 'Back to top'}>↑</a>
+  </div>
 </BaseLayout>
 
 <style>
+  .article-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
   .post-toc {
     margin: 32px 0 40px;
-    padding: 20px 24px;
-    border: 0;
+    padding: 14px 20px;
+    border: 1px solid var(--fog);
     border-radius: var(--radius-link);
-    background: #fafafa;
+    background: var(--canvas);
     font-size: 15px;
   }
   .post-toc summary {
     cursor: pointer;
-    color: var(--slate);
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    font-size: 13px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .post-toc summary::marker {
+    color: var(--coral);
   }
   .post-toc ol {
     margin: 12px 0 0;

@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE } from '../../data/site';
+import { SITE, UI } from '../../data/site';
 import type { Lang } from '../../data/site';
-import { getBlogPosts } from '../../data/posts';
-import { publications, formatRest } from '../../data/publications';
+import Icon from '../../components/Icon.astro';
+import Writing from '../../components/Writing.astro';
+import Paper from '../../components/Publication.astro';
+import { publications } from '../../data/publications';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
@@ -16,126 +18,44 @@ const featured = featuredIds
   .map((id) => publications.find((pub) => pub.id === id))
   .filter((pub) => pub !== undefined);
 
-const posts = (await getBlogPosts()).slice(0, 3);
-
-const dateFmt = (d: Date) =>
-  d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-GB', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
-
-const affiliationTop: Record<Lang, string> = {
-  zh: '东南大学 医学院 在读博士（二年级）',
-  en: 'Ph.D. student (Grade 2), School of Medicine, Southeast University',
+const affiliation = {
+  zh: '东南大学医学院 · 二年级博士生',
+  en: 'Second-year Ph.D. student, School of Medicine, Southeast University',
 };
 
-const intro: Record<Lang, string> = {
-  zh: '我的工作是在复杂疾病中开发生物统计与生物信息学方法。目前的研究方向为长读长测序与宏多组学，包括宏基因组、宏表观组与基因组拼装方法开发。',
-  en: 'I develop biostatistical and bioinformatics methods for complex diseases. My current research focuses on long-read sequencing and meta-omics — metagenomics, metagenomic epigenomics, and methods for genome assembly.',
+const intro = {
+  zh: '我开发用于复杂疾病研究的生物统计与生物信息学方法。目前专注于长读长测序与宏多组学，包括宏基因组、宏表观组与基因组拼装方法开发。',
+  en: 'I develop biostatistical and bioinformatics methods to study complex diseases. My research focuses on long-read sequencing and meta-omics, including metagenomics, meta-epigenomic analysis and methods for genome assembly.',
 };
-
-const labels = {
-  zh: { latest: '最新博客', handbook: '手册', tool: '工具', blog: '博客', papers: '论文', daily: '每日更新' },
-  en: { latest: 'Last Blogs', handbook: 'Handbook', tool: 'Tool', blog: 'Blog', papers: 'Publications', daily: 'Updated daily' },
-};
-
-const cards = [
-  {
-    title: SITE.book.title[lang],
-    kicker: labels[lang].handbook,
-    date: dateFmt(new Date(SITE.book.date)),
-    href: SITE.book.url,
-  },
-  {
-    title: SITE.gpython.title[lang],
-    kicker: labels[lang].handbook,
-    date: dateFmt(new Date(SITE.gpython.date)),
-    href: SITE.gpython.url,
-  },
-  {
-    title: SITE.meta.title[lang],
-    kicker: labels[lang].tool,
-    date: labels[lang].daily,
-    href: SITE.meta.url,
-  },
-  ...posts.map((post) => ({
-    title: post.title,
-    kicker: labels[lang].blog,
-    date: dateFmt(post.date),
-    href: `/zh/blog/${post.slug}/`,
-  })),
-];
 ---
 
-<BaseLayout lang={lang}>
+<BaseLayout lang={lang} wide>
   <section class="hero">
-    <div class="hero-art" aria-hidden="true">
-      <img src="/images/metagenome-bioin.webp" alt="" width="562" height="544" />
-    </div>
     <div class="hero-body">
-      <p class="affiliation-top">{affiliationTop[lang]}</p>
-      <div class="hero-rule"></div>
       <h1>{SITE.name[lang]}</h1>
+      <p class="affiliation"><Icon name="school" size={22} />{affiliation[lang]}</p>
       <p class="hero-intro">{intro[lang]}</p>
-    </div>
-  </section>
-
-  <section class="blog-section">
-    <h2>{labels[lang].latest}</h2>
-    <div class="post-grid">
-      {
-        cards.map((card) => (
-          <a class="post-card" href={card.href}>
-            <span class="post-card-kicker">{card.kicker}</span>
-            <span class="post-card-title">{card.title}</span>
-            <span class="post-card-date">{card.date}</span>
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
-  <h2>{labels[lang].papers}</h2>
-
-  {
-    featured.map((pub) => (
-      <div class="pub">
-        <img
-          class="pub-thumb"
-          src={`/images/papers/${pub.id}.webp`}
-          alt=""
-          loading="lazy"
-          width="96"
-          height="128"
-        />
-        <div class="pub-body">
-          <div class="ptitle">{pub.title}</div>
-          <div class="venue">
-            {pub.authors.map((author, index) => (
-              <>
-                {index > 0 && ', '}
-                {/yin/i.test(author) ? <strong>{author}</strong> : author}
-              </>
-            ))}
-            {pub.etal ? ', et al.' : ''}
-          </div>
-          <div class="venue">
-            <em>{pub.journal}</em> ({pub.year}){formatRest(pub)}
-          </div>
-          <div class="links">
-            {pub.doi && <a href={`https://doi.org/${pub.doi}`}>DOI</a>}
-            {pub.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}>PubMed</a>}
-            {pub.note && <span class="note">{pub.note}</span>}
-          </div>
-        </div>
+      <div class="hero-links">
+        <a class="button primary" href={`mailto:${SITE.email}`}>
+          <Icon name="mail" />{lang === 'zh' ? '发邮件' : 'Email me'}
+        </a>
+        <a class="button" href={SITE.github} rel="me"><Icon name="github" />GitHub</a>
+        <a class="button" href={`/${lang}/cv/`}><Icon name="file" />{lang === 'zh' ? '简历' : 'CV'}</a>
       </div>
-    ))
-  }
+    </div>
+    <img class="hero-art" src="/images/helix.svg" alt="" width="600" height="460" />
+  </section>
 
-  <p>
-    <a href={`/${lang}/publications/`}>
-      {lang === 'zh' ? `全部 ${publications.length} 篇 →` : `All ${publications.length} publications →`}
-    </a>
-  </p>
+  <Writing lang={lang} preview />
+
+  <section class="selected">
+    <div class="section-heading">
+      <h2>{UI[lang].selectedPublications}</h2>
+      <a class="more" href={`/${lang}/publications/`}>
+        {lang === 'zh' ? `全部 ${publications.length} 篇` : `All ${publications.length} publications`}
+        <Icon name="arrow" />
+      </a>
+    </div>
+    {featured.map((pub) => <Paper pub={pub} lang={lang} />)}
+  </section>
 </BaseLayout>

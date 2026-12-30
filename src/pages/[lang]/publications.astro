@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import type { Lang } from '../../data/site';
-import { publications, formatRest } from '../../data/publications';
+import Paper from '../../components/Publication.astro';
+import { publications } from '../../data/publications';
 import type { Publication } from '../../data/publications';
 
 export function getStaticPaths() {
@@ -9,10 +10,7 @@ export function getStaticPaths() {
 }
 
 const { lang } = Astro.params as { lang: Lang };
-const t =
-  lang === 'zh'
-    ? { title: '论文', intro: '按年份排列。* 表示共同第一作者。', doi: 'DOI', pubmed: 'PubMed' }
-    : { title: 'Publications', intro: 'Listed by year. * marks co-first authorship.', doi: 'DOI', pubmed: 'PubMed' };
+const title = lang === 'zh' ? '论文' : 'Publications';
 
 const byYear = new Map<number, Publication[]>();
 for (const pub of publications) {
@@ -23,47 +21,20 @@ for (const pub of publications) {
 const years = [...byYear.keys()].sort((a, b) => b - a);
 ---
 
-<BaseLayout lang={lang} title={t.title} wide={true}>
-  <h1>{t.title}</h1>
-  <p class="muted small">{t.intro}</p>
+<BaseLayout lang={lang} title={title} wide>
+  <div class="page-heading">
+    <h1>{title}</h1>
+    <nav class="year-links" aria-label={lang === 'zh' ? '按发表年份浏览' : 'Browse by year'}>
+      {years.map((year) => <a href={`#y${year}`}>{year}</a>)}
+    </nav>
+  </div>
 
   {
     years.map((year) => (
-      <div class="pub-year">
+      <div class="pub-year" id={`y${year}`}>
         <h2>{year}</h2>
         <div class="pub-list">
-          {byYear.get(year)!.map((pub) => (
-            <div class="pub">
-              <img
-                class="pub-thumb"
-                src={`/images/papers/${pub.id}.webp`}
-                alt=""
-                loading="lazy"
-                width="96"
-                height="128"
-              />
-              <div class="pub-body">
-                <div class="ptitle">{pub.title}</div>
-                <div class="venue">
-                  {pub.authors.map((author, index) => (
-                    <>
-                      {index > 0 && ', '}
-                      {/yin/i.test(author) ? <strong>{author}</strong> : author}
-                    </>
-                  ))}
-                  {pub.etal ? ', et al.' : ''}
-                </div>
-                <div class="venue">
-                  <em>{pub.journal}</em> ({pub.year}){formatRest(pub)}
-                </div>
-                <div class="links">
-                  {pub.doi && <a href={`https://doi.org/${pub.doi}`}>{t.doi}</a>}
-                  {pub.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}>{t.pubmed}</a>}
-                  {pub.note && <span class="note">{pub.note}</span>}
-                </div>
-              </div>
-            </div>
-          ))}
+          {byYear.get(year)!.map((pub) => <Paper pub={pub} lang={lang} />)}
         </div>
       </div>
     ))

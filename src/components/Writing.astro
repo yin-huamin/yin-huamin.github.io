@@ -1,0 +1,66 @@
+---
+import { SITE, type Lang } from '../data/site';
+import { getBlogPosts } from '../data/posts';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+  preview?: boolean;
+}
+
+const { lang, preview = false } = Astro.props;
+const all = await getBlogPosts();
+const posts = preview ? all.slice(0, 3) : all;
+const dateFmt = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-GB', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+});
+
+const text = lang === 'zh'
+  ? { title: '博客与资源', all: '查看全部', book: '手册', tool: '工具', daily: '每日更新', posts: '文章' }
+  : { title: 'Blog & resources', all: 'View all', book: 'Handbook', tool: 'Tool', daily: 'Updated daily', posts: all.every((post) => post.lang === 'zh') ? 'Articles in Chinese' : 'Articles' };
+
+const resources = [
+  { item: SITE.book, label: text.book, icon: 'book' },
+  { item: SITE.gpython, label: text.book, icon: 'code' },
+  { item: SITE.meta, label: text.tool, icon: 'search' },
+] as const;
+---
+
+<section class="writing">
+  {preview && (
+    <div class="section-heading">
+      <h2>{text.title}</h2>
+      <a class="more" href={`/${lang}/blog/`}>{text.all}<Icon name="arrow" /></a>
+    </div>
+  )}
+  <div class="resources">
+    {resources.map(({ item, label, icon }) => (
+      <a class="resource" href={item.url}>
+        <span class="resource-top">
+          <span class="resource-icon"><Icon name={icon} size={22} /></span>
+          {label}
+          <Icon name="external" size={20} />
+        </span>
+        <strong>{item.title[lang]}</strong>
+        {!preview && <span class="summary">{item.desc[lang]}</span>}
+        {'date' in item
+          ? <time datetime={item.date}>{dateFmt.format(new Date(item.date))}</time>
+          : <span class="daily">{text.daily}</span>}
+      </a>
+    ))}
+  </div>
+
+  {!preview && posts.length > 0 && <h2>{text.posts}</h2>}
+  <div class="post-list">
+    {posts.map((post) => (
+      <a class="post-row" href={`/${post.lang}/blog/${post.slug}/`}>
+        <time datetime={post.date.toISOString()}>{dateFmt.format(post.date)}</time>
+        <span lang={post.lang}>
+          <strong>{post.title}</strong>
+          {!preview && post.summary && <span class="summary">{post.summary}</span>}
+        </span>
+        <Icon name="arrow" size={19} />
+      </a>
+    ))}
+  </div>
+</section>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 import { SITE, NAV } from '../data/site';
 import type { Lang } from '../data/site';
 
@@ -37,7 +38,8 @@ const jsonLd = {
   email: `mailto:${SITE.email}`,
 };
 const homeHref = `/${lang}/`;
-const isActive = (href: string) => (href === homeHref ? path === homeHref : path.startsWith(href));
+const current = path.replace(/\/?$/, '/');
+const isActive = (href: string) => (href === homeHref ? current === homeHref : current.startsWith(href));
 const labels =
   lang === 'zh'
     ? { nav: '主导航', switchTo: 'Switch to English' }
@@ -68,30 +70,35 @@ const labels =
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body id="top">
+    <a class="skip" href="#content">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
     <header class="site-header">
-      <a class="brand" href={`/${lang}/`}><span class="brand-name">{SITE.name[lang]}</span><span class="brand-suffix">{lang === 'zh' ? '·个人主页' : ' · Personal site'}</span></a>
-      <nav class="main" aria-label={labels.nav}>
-        {
-          nav.map((item) => (
-            <a href={item.href} class:list={[{ active: isActive(item.href) }]}>
+      <div class="header-inner">
+        <a class="brand" href={homeHref}>
+          <img src="/favicon.svg" alt="" width="36" height="36" />
+          {SITE.name[lang]}
+        </a>
+        <nav class="main" aria-label={labels.nav}>
+          {nav.map((item) => (
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
               {item.label[lang]}
             </a>
-          ))
-        }
-      </nav>
-      <a class="lang-switch" href={altHref} hreflang={altLang} aria-label={labels.switchTo}>
-        {lang === 'zh' ? 'EN' : '中文'}
-      </a>
+          ))}
+        </nav>
+        <a class="lang-switch" href={altHref} hreflang={altLang} aria-label={labels.switchTo}>
+          <Icon name="globe" size={16} />
+          {lang === 'zh' ? 'EN' : '中文'}
+        </a>
+      </div>
     </header>
 
-    <main class={wide ? 'wide' : ''}>
+    <main id="content" class={wide ? 'wide' : ''}>
       <slot />
     </main>
 
     <footer class="site-footer">
       <span>© {year} {SITE.name[lang]}</span>
       <a href={SITE.github} rel="me">GitHub</a>
-      <a href={`mailto:${SITE.email}`}>Email</a>
+      <a href={`mailto:${SITE.email}`}>{lang === 'zh' ? '邮箱' : 'Email'}</a>
     </footer>
   </body>
 </html>

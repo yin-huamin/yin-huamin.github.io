@@ -1,0 +1,37 @@
+---
+import { formatRest, type Publication } from '../data/publications';
+import type { Lang } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  pub: Publication;
+  lang: Lang;
+}
+
+const { pub, lang } = Astro.props;
+const note = pub.note === 'Co-first author' && lang === 'zh' ? '共同第一作者' : pub.note;
+---
+
+<div class="pub">
+  <img class="pub-thumb" src={`/images/papers/${pub.id}.webp`} alt="" loading="lazy" width="96" height="128" />
+  <div class="pub-body">
+    <h3 class="ptitle" lang="en">{pub.title}</h3>
+    <div class="venue" lang="en">
+      {pub.authors.map((author, index) => (
+        <>
+          {index > 0 && ', '}
+          {author === 'Yin H' ? <strong>{author}</strong> : author}
+        </>
+      ))}
+      {pub.etal ? ', et al.' : ''}
+    </div>
+    <div class="venue" lang="en">
+      <em>{pub.journal}</em> ({pub.year}){formatRest(pub)}
+    </div>
+    <div class="links">
+      {pub.doi && <a href={`https://doi.org/${pub.doi}`}>DOI <Icon name="external" size={14} /></a>}
+      {pub.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}>PubMed <Icon name="external" size={14} /></a>}
+      {note && <span class="note">{note}</span>}
+    </div>
+  </div>
+</div>

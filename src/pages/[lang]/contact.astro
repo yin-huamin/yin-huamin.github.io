@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../data/site';
+import Icon from '../../components/Icon.astro';
 import type { Lang } from '../../data/site';
 
 export function getStaticPaths() {
@@ -34,16 +35,43 @@ const t =
   <h1>{t.title}</h1>
   <p class="lede">{t.intro}</p>
 
-  <h2>{t.email}</h2>
-  <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-
-  <h2>{t.github}</h2>
-  <p><a href={SITE.github}>{SITE.githubHandle}</a></p>
-
-  <h2>{t.wechat}</h2>
-  <p>{SITE.wechat}</p>
-  <p class="muted small">{t.wechatNote}</p>
-
-  <h2>{t.affiliation}</h2>
-  <p class="muted">{SITE.affiliation[lang]}</p>
+  <dl>
+    <div>
+      <dt><Icon name="mail" />{t.email}</dt>
+      <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+    </div>
+    <div>
+      <dt><Icon name="github" />{t.github}</dt>
+      <dd><a href={SITE.github} rel="me">{SITE.githubHandle} <Icon name="external" size={15} /></a></dd>
+    </div>
+    <div>
+      <dt><Icon name="chat" />{t.wechat}</dt>
+      <dd>{SITE.wechat}<p class="muted small">{t.wechatNote}</p></dd>
+    </div>
+    <div>
+      <dt><Icon name="school" />{t.affiliation}</dt>
+      <dd>{SITE.affiliation[lang]}</dd>
+    </div>
+  </dl>
 </BaseLayout>
+
+<style>
+  dl { margin: 38px 0 0; }
+  dl > div {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    align-items: baseline;
+    gap: 8px 20px;
+    border-top: 1px solid var(--fog);
+    padding: 22px 0;
+  }
+  dt, a { display: inline-flex; gap: 10px; align-items: center; font-weight: 580; }
+  dt :global(svg) { color: var(--coral); }
+  dd { color: var(--body); margin: 0; }
+  dd p { margin: 4px 0 0; }
+  a { gap: 4px; }
+  @media (max-width: 620px) {
+    dl > div { grid-template-columns: 1fr; padding: 18px 0; }
+    dd { padding-left: 28px; }
+  }
+</style>
