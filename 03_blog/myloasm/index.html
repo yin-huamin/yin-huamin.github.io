@@ -9,6 +9,15 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 h1{text-wrap:balance;font-size:clamp(25px,4.5vw,42px);line-height:1.32;letter-spacing:-.03em;color:var(--ink);margin:0 0 14px;font-weight:760}
 .meta{font-size:14px;color:var(--muted)}.lead{font-size:16px;max-width:900px;margin:12px 0 0;color:#4b606e;text-wrap:pretty}
+.downloads{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.downloads a{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 16px;min-height:44px;border:1px solid var(--accent);border-radius:7px;color:#fff;background:var(--accent);font-size:14px;font-weight:600;line-height:1.4}
+.downloads a:hover{background:#1c645c;border-color:#1c645c;text-decoration:none}
+.downloads a.slides{color:var(--blue);border-color:#b4cdda;background:var(--paper)}
+.downloads a.slides:hover{background:#eaf3f8;border-color:var(--blue)}
+@media(max-width:420px){
+  .downloads{gap:8px;margin-top:14px}
+  .downloads a{flex:1 0 auto;padding:8px;gap:5px}
+}
 .layout{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:30px;padding:26px 38px 56px}
 aside{position:sticky;align-self:start;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding:7px 12px 15px 0;scrollbar-width:thin}
 aside .label{font-weight:700;font-size:13px;color:var(--ink);letter-spacing:.06em;cursor:pointer}
@@ -85,12 +94,22 @@ figcaption{border-top:1px solid var(--line);margin-top:10px;padding:9px 0 11px;f
   aside nav{grid-template-columns:1fr}
   .toc-group:nth-child(2){grid-row:auto}
 }
-@media print{body{background:#fff;font-size:11pt}.layout{display:block;max-width:none;padding:0}aside,footer,.zoom,#lightbox{display:none!important}article{border:0;padding:0}.masthead{padding:0 0 14px}figure,.equation,table,.example{break-inside:avoid}.major>h2,.topic-title,h3{break-after:avoid}.detail>summary{display:none}.detail>div{display:block}.figure-open{cursor:default}.major{margin-bottom:22px}}
+@media print{body{background:#fff;font-size:11pt}.layout{display:block;max-width:none;padding:0}aside,footer,.downloads,.zoom,#lightbox{display:none!important}article{border:0;padding:0}.masthead{padding:0 0 14px}figure,.equation,table,.example{break-inside:avoid}.major>h2,.topic-title,h3{break-after:avoid}.detail>summary{display:none}.detail>div{display:block}.figure-open{cursor:default}.major{margin-bottom:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.zoom{transition:none}}
 </style></head><body id="top">
 <header class="masthead">
 <div class="kicker"><a href="/zh/blog/">← 博客</a>Research notes / Metagenomics</div>
 <h1>Myloasm 深度解读：<br>从多态 k-mer <span>到菌株级宏基因组组装</span></h1><div class="meta">尹华敏 · 2026.12.30<span class="separator"> · </span><span>Paper Reading / Genome Assembly</span></div><p class="lead">基于组会 PPT 与原论文，图解 SNPmer、double chaining 和概率路径模型如何实现高分辨率宏基因组组装。</p>
+<div class="downloads">
+  <a href="/downloads/myloasm/myloasm-paper.pdf" download="Myloasm-Nature-Biotechnology-2026.pdf">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+    下载原文 PDF
+  </a>
+  <a class="slides" href="/downloads/myloasm/myloasm-slides-20261230.pptx" download="Myloasm-尹华敏-20261230.pptx">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+    下载组会 PPT
+  </a>
+</div>
 </header>
 <main class="layout">
 <aside>
@@ -233,7 +252,7 @@ figcaption{border-top:1px solid var(--line);margin-top:10px;padding:9px 0 11px;f
 <p class="note">其中极高 ANI、strain switching 和 RAM 成本有原论文实验支持；系统性错误、coverage 异常等为机制分析与 QC 风险提示，不是额外的实验量化结论。</p>
 </section>
 </section>
-<section class="major" id="reference"><h2>Reference</h2><ol class="refs"><li>Shaw J, Marin MG, Li H. <a href="https://doi.org/10.1038/s41587-026-03053-z">High-resolution metagenome assembly for modern long reads with myloasm.</a> Nature Biotechnology (2026). DOI: 10.1038/s41587-026-03053-z.</li><li>Edgar RC. <a href="https://doi.org/10.7717/peerj.10805">Syncmers are more sensitive than minimizers for selecting conserved k-mers in biological sequences.</a> PeerJ (2021). DOI: 10.7717/peerj.10805.</li><li><a href="https://github.com/bluenote-1577/myloasm">Myloasm source code</a> · <a href="https://myloasm-docs.github.io/">Myloasm documentation</a>.</li><li>尹华敏，《Myloasm 解读与研究规划》，2026 年 12 月 30 日组会 PPT（技术组织与教学示例来源）。</li></ol><p class="note">配图保留 PPT 中的原始示意（裁切去除标题、校徽及部分有误的文字）与论文 PDF 中的原始 panels。论文版权标注为 © The Author(s), under exclusive licence to Springer Nature America, Inc.；公开发布前请核实原图转载许可。文章未重新运行 Myloasm 或复现 benchmark。</p>
+<section class="major" id="reference"><h2>Reference</h2><ol class="refs"><li>Shaw J, Marin MG, Li H. <a href="https://doi.org/10.1038/s41587-026-03053-z">High-resolution metagenome assembly for modern long reads with myloasm.</a> Nature Biotechnology (2026). DOI: 10.1038/s41587-026-03053-z.</li><li>Edgar RC. <a href="https://doi.org/10.7717/peerj.10805">Syncmers are more sensitive than minimizers for selecting conserved k-mers in biological sequences.</a> PeerJ (2021). DOI: 10.7717/peerj.10805.</li><li><a href="https://github.com/bluenote-1577/myloasm">Myloasm source code</a> · <a href="https://myloasm-docs.github.io/">Myloasm documentation</a>.</li><li>尹华敏，《Myloasm 解读与研究规划》，2026 年 12 月 30 日组会 PPT（技术组织与教学示例来源）。</li></ol>
 </section>
 </article>
 </main>
